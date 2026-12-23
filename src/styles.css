@@ -29,10 +29,10 @@ button { -webkit-tap-highlight-color: transparent; }
 .loading-content { display: grid; justify-items: center; gap: 16px; }
 .loading-brand { color: var(--ink); font: 600 38px/1 'Space Grotesk', sans-serif; letter-spacing: -.08em; }
 .loading-brand span { color: var(--green); }
-.loading-indicator { width: 120px; height: 2px; overflow: hidden; background: var(--line); }
-.loading-indicator span { display: block; width: 100%; height: 100%; background: var(--green); transform: scaleX(0); transform-origin: left; animation: loading-progress .85s ease-out forwards; }
+.loading-status { display: flex; align-items: center; gap: 9px; }
+.loading-spinner { width: 14px; height: 14px; border: 2px solid var(--line); border-top-color: var(--green); border-radius: 50%; animation: loading-spin .75s linear infinite; }
 .loading-label { color: var(--muted); font-size: 12px; }
-@keyframes loading-progress { to { transform: scaleX(1); } }
+@keyframes loading-spin { to { transform: rotate(360deg); } }
 
 .container { width: min(1050px, calc(100% - 64px)); margin-inline: auto; }
 .section-anchor { scroll-margin-top: 68px; }

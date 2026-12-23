@@ -288,8 +288,10 @@ function App() {
           >
             <div className="loading-content">
               <span className="loading-brand">R<span>.</span></span>
-              <span className="loading-indicator" aria-hidden="true"><span /></span>
-              <span className="loading-label">Loading portfolio</span>
+              <div className="loading-status">
+                <span className="loading-spinner" aria-hidden="true" />
+                <span className="loading-label">Loading portfolio</span>
+              </div>
             </div>
           </motion.div>
         )}
