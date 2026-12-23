@@ -1,5 +1,5 @@
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Braces, Compass, Github, Lightbulb,
   Linkedin, Menu, Moon, Music2, Send, Sparkles, Sun, X,
@@ -18,6 +18,16 @@ const interests = [
   { name: 'Travelling', icon: Compass },
   { name: 'Continuous learning', icon: Braces },
 ]
+
+const heroContainerVariants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.13, delayChildren: 0.12 } },
+}
+
+const heroItemVariants = {
+  hidden: { opacity: 0, y: 18 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.65, ease: 'easeOut' as const } },
+}
 
 function Reveal({ children, className = '', delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const reducedMotion = useReducedMotion()
@@ -58,7 +68,25 @@ function ProfileVisual({ compact = false }: { compact?: boolean }) {
 }
 
 function TiltCard({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <article className={`tilt-card ${className}`}>{children}</article>
+  const ref = useRef<HTMLElement | null>(null)
+  const reducedMotion = useReducedMotion()
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start end', 'end start'],
+  })
+  const rotateX = useTransform(scrollYProgress, [0, 0.5, 1], [5, 0, -5])
+  const rotateY = useTransform(scrollYProgress, [0, 0.5, 1], [-6, 0, 6])
+  const z = useTransform(scrollYProgress, [0, 0.5, 1], [0, 24, 0])
+
+  return (
+    <motion.article
+      ref={ref}
+      className={`tilt-card ${className}`}
+      style={reducedMotion ? undefined : { rotateX, rotateY, z, transformPerspective: 900 }}
+    >
+      {children}
+    </motion.article>
+  )
 }
 
 function ProjectPreview({ image, name }: { image: string; name: string }) {
@@ -69,9 +97,87 @@ function ProjectPreview({ image, name }: { image: string; name: string }) {
   return <div className="project-preview">{name}</div>
 }
 
+type Project = (typeof siteConfig.projects)[number]
+
+function ProjectDetailsDialog({ project, onClose }: { project: Project; onClose: () => void }) {
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null)
+  const reducedMotion = useReducedMotion()
+
+  useEffect(() => {
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const previousOverflow = document.body.style.overflow
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose()
+    }
+
+    document.body.style.overflow = 'hidden'
+    closeButtonRef.current?.focus()
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      document.removeEventListener('keydown', handleKeyDown)
+      previousFocus?.focus()
+    }
+  }, [onClose])
+
+  const closeDialog = () => onClose()
+
+  return (
+    <motion.div
+      className="project-dialog-backdrop"
+      initial={reducedMotion ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) closeDialog()
+      }}
+    >
+      <motion.div
+        className="project-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="project-details-title"
+        tabIndex={-1}
+        initial={reducedMotion ? false : { opacity: 0, y: 12, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 8, scale: 0.98 }}
+        transition={{ duration: 0.2, ease: 'easeOut' }}
+        onKeyDown={(event) => {
+          if (event.key === 'Tab') {
+            event.preventDefault()
+            closeButtonRef.current?.focus()
+          }
+        }}
+      >
+        <div className="project-dialog-inner">
+          <button ref={closeButtonRef} className="project-dialog-close" type="button" onClick={closeDialog} aria-label={`Close ${project.name} details`}>
+            <X size={18} />
+          </button>
+          <p className="section-kicker">{project.subtitle}</p>
+          <h2 id="project-details-title">{project.name}</h2>
+          <p className="project-dialog-tagline">{project.tagline}</p>
+          <p className="project-dialog-copy">{project.overview}</p>
+          <p className="project-dialog-copy">{project.details}</p>
+          <h3>Key features</h3>
+          <ul className="project-feature-list">
+            {project.features.map((feature) => <li key={feature}>{feature}</li>)}
+          </ul>
+          <h3>Technologies</h3>
+          <div className="project-tech project-dialog-tech">
+            {project.technologies.map((technology) => <span key={technology}>{technology}</span>)}
+          </div>
+          <div className="project-role"><span>My role</span><p>{project.role}</p></div>
+        </div>
+      </motion.div>
+    </motion.div>
+  )
+}
+
 function App() {
+  const reducedMotion = useReducedMotion()
   const [activeSection, setActiveSection] = useState('home')
   const [menuOpen, setMenuOpen] = useState(false)
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null)
   const [theme, setTheme] = useState<'dark' | 'light'>(() => (
     window.localStorage.getItem('rohit-dev-theme') === 'light' ? 'light' : 'dark'
   ))
@@ -120,12 +226,13 @@ function App() {
   }
 
   const closeMenu = () => setMenuOpen(false)
+  const closeProjectDetails = useCallback(() => setSelectedProject(null), [])
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header">
         <nav className="nav-shell container" aria-label="Main navigation">
-          <a className="brand" href="#home" onClick={closeMenu} aria-label="Rohit.dev home"><span className="brand-mark">R<span>.</span></span><span className="brand-name">{siteConfig.brand}</span></a>
+          <a className="brand" href="#home" onClick={closeMenu} aria-label={`${siteConfig.name} home`}><span className="brand-mark">R<span>.</span></span><span className="brand-name">{siteConfig.brand}</span></a>
           <div className={`nav-links${menuOpen ? ' nav-links--open' : ''}`}>
             {navigation.map(([label, id]) => (
               <a key={id} href={`#${id}`} className={activeSection === id ? 'nav-link nav-link--active' : 'nav-link'} onClick={closeMenu}>
@@ -155,22 +262,27 @@ function App() {
           <div className="hero-glow" />
           <div className="hero-grid container">
             <div className="hero-copy">
-              <Reveal>
-                <div className="eyebrow">BSc IT student · Technology enthusiast</div>
-                <h1>Rohit<br />Dhungel<span className="heading-period">.</span></h1>
-                <p className="hero-tagline">I build things and learn how they work.</p>
-                <p className="hero-description">I’m a BSc IT student and technology enthusiast passionate about software development, artificial intelligence, web technologies, and building meaningful digital experiences.</p>
-                <div className="hero-actions">
+              <motion.div
+                className="hero-intro"
+                initial={reducedMotion ? false : 'hidden'}
+                animate={reducedMotion ? undefined : 'visible'}
+                variants={heroContainerVariants}
+              >
+                <motion.div className="eyebrow" variants={heroItemVariants}>BSc IT student · Technology enthusiast</motion.div>
+                <motion.h1 variants={heroItemVariants}>Rohit<br />Dhungel<span className="heading-period">.</span></motion.h1>
+                <motion.p className="hero-tagline" variants={heroItemVariants}>I build things and learn how they work.</motion.p>
+                <motion.p className="hero-description" variants={heroItemVariants}>I’m a BSc IT student and technology enthusiast passionate about software development, artificial intelligence, web technologies, and building meaningful digital experiences.</motion.p>
+                <motion.div className="hero-actions" variants={heroItemVariants}>
                   <a className="button button--primary" href="#projects">Projects <ArrowDown size={15} /></a>
                   <a className="button button--quiet" href="#contact">Contact <ArrowUpRight size={15} /></a>
-                </div>
-                <div className="hero-bottom">
+                </motion.div>
+                <motion.div className="hero-bottom" variants={heroItemVariants}>
                   <div className="social-row" aria-label="Social profiles">
                     <SocialLink href={siteConfig.socials.github} label="GitHub"><Github size={17} /></SocialLink>
                     <SocialLink href={siteConfig.socials.linkedin} label="LinkedIn"><Linkedin size={17} /></SocialLink>
                   </div>
-                </div>
-              </Reveal>
+                </motion.div>
+              </motion.div>
             </div>
             <Reveal className="hero-portrait" delay={0.14}>
               <div className="portrait-stage">
@@ -212,8 +324,9 @@ function App() {
               {skillGroups.map((group, groupIndex) => (
                 <Reveal key={group.title} delay={groupIndex * 0.08}>
                   <TiltCard className="skill-card">
-                    <div className="skill-card-top"><span className="skill-index">0{groupIndex + 1}</span></div>
+                    <div className="skill-card-top"><span className="skill-index">0{groupIndex + 1} —</span></div>
                     <h3>{group.title}</h3>
+                    <p className="skill-description">{group.description}</p>
                     <div className="skill-tags">{group.items.map((skill) => <span className="skill-tag" key={skill}>{skill}</span>)}</div>
                     <div className="card-sheen" />
                   </TiltCard>
@@ -239,6 +352,9 @@ function App() {
                       <div className="project-title-line"><div><p>{project.subtitle}</p><h3>{project.name}</h3></div><div className="project-links">{project.url && <a href={project.url} target="_blank" rel="noreferrer" aria-label={`View ${project.name} on GitHub`}><Github size={17} /></a>}{project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noreferrer" aria-label={`Open ${project.name} live demo`}><ArrowUpRight size={17} /></a>}</div></div>
                       <p className="project-description">{project.description}</p>
                       <div className="project-tech">{project.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div>
+                      <button className="project-detail-button" type="button" onClick={() => setSelectedProject(project)}>
+                        View project details <ArrowUpRight size={15} />
+                      </button>
                     </div>
                     <div className="card-sheen" />
                   </TiltCard>
@@ -318,6 +434,9 @@ function App() {
         </div>
         <div className="container footer-bottom"><span>© {new Date().getFullYear()} Rohit Dhungel</span><div>{navigation.map(([label, id]) => <a href={`#${id}`} key={id}>{label}</a>)}</div><a className="back-top" href="#home" aria-label="Back to top"><ArrowDown size={15} /></a></div>
       </footer>
+      <AnimatePresence>
+        {selectedProject && <ProjectDetailsDialog key={selectedProject.name} project={selectedProject} onClose={closeProjectDetails} />}
+      </AnimatePresence>
     </>
   )
 }

@@ -1,4 +1,4 @@
-# ROHIT.DEV — Personal Portfolio
+# Rohit Dhungel — Portfolio
 
 [![React](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)

@@ -1,10 +1,11 @@
 # Portfolio images
 
-Add your own image files here; no personal or project photographs are included by default.
+Images used by the portfolio are stored in this folder.
 
-- `profile.jpg` — profile portrait used in the hero and About section.
-- `jarvis-preview.png` — optional JARVIS project screenshot.
-- `skillpath-preview.png` — optional SkillPath project screenshot.
-- `web-projects-preview.png` — optional web projects screenshot.
+- `profile.jpeg` — profile portrait used in the hero and About section.
+- `Jarvis-img.png` — JARVIS project screenshot.
+- `Skillpath.png` — SkillPath project screenshot.
+- `net.png` — NetGuard project screenshot.
+- `Finance.png` — FinTrack project screenshot.
 
-The site shows a designed initials placeholder if an image is missing. To use different filenames, update the paths in `src/config.ts`.
+The site shows a placeholder if a project screenshot is missing. To use different filenames, update the paths in `src/config.ts`.
