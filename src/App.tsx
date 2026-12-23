@@ -287,7 +287,6 @@ function App() {
             transition={{ duration: 0.3 }}
           >
             <div className="loading-content">
-              <span className="loading-brand">R<span>.</span></span>
               <div className="loading-status">
                 <span className="loading-spinner" aria-hidden="true" />
                 <span className="loading-label">Loading portfolio</span>
