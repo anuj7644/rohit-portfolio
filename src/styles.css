@@ -392,6 +392,16 @@ button { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 680px) {
   .hero-section { min-height: 0; }
   .hero-glow { top: 38%; right: -25%; width: 72vw; }
+  .hero-section { padding: 92px 0 52px; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(92px, 30%); align-items: center; gap: 12px; }
+  .eyebrow { margin-bottom: 14px; padding: 7px 9px; }
+  .hero-copy h1 { margin-bottom: 12px; font-size: clamp(36px, 10.5vw, 58px); }
+  .hero-tagline { margin-bottom: 10px; font-size: clamp(14px, 4vw, 16px); }
+  .hero-description { margin-bottom: 18px; font-size: 13px; line-height: 1.65; }
+  .hero-actions { flex-wrap: wrap; gap: 8px; }
+  .hero-actions .button { padding-inline: 10px; font-size: 12px; }
+  .hero-portrait { justify-content: flex-end; }
+  .portrait-stage { width: min(180px, 100%); }
   .skills-grid { grid-template-columns: 1fr; gap: 10px; }
   .skill-card, .skill-card + .skill-card { min-height: 0; padding: 19px; }
   .blog-heading { display: block; }
