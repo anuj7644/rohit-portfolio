@@ -216,6 +216,7 @@ function ProjectDetailsDialog({ project, onClose }: { project: Project; onClose:
 
 function App() {
   const reducedMotion = useReducedMotion()
+  const [isLoading, setIsLoading] = useState(true)
   const [activeSection, setActiveSection] = useState('home')
   const [menuOpen, setMenuOpen] = useState(false)
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
@@ -225,6 +226,11 @@ function App() {
   const [formStatus, setFormStatus] = useState('')
   const [formError, setFormError] = useState('')
   const [formValues, setFormValues] = useState({ name: '', email: '', subject: '', message: '' })
+
+  useEffect(() => {
+    const timeout = window.setTimeout(() => setIsLoading(false), 850)
+    return () => window.clearTimeout(timeout)
+  }, [])
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -270,6 +276,24 @@ function App() {
   const closeProjectDetails = useCallback(() => setSelectedProject(null), [])
   return (
     <>
+      <AnimatePresence>
+        {isLoading && (
+          <motion.div
+            className="loading-screen"
+            role="status"
+            aria-label="Loading portfolio"
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <div className="loading-content">
+              <span className="loading-brand">R<span>.</span></span>
+              <span className="loading-indicator" aria-hidden="true"><span /></span>
+              <span className="loading-label">Loading portfolio</span>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header">
         <nav className="nav-shell container" aria-label="Main navigation">
