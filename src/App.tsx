@@ -8,7 +8,48 @@ import { education, siteConfig, skillGroups } from './config'
 
 const navigation = [
   ['Home', 'home'], ['About', 'about'], ['Skills', 'skills'],
-  ['Projects', 'projects'], ['Beyond Tech', 'beyond'], ['Contact', 'contact'],
+  ['Projects', 'projects'], ['Blog', 'blog'], ['Beyond Tech', 'beyond'], ['Contact', 'contact'],
+] as const
+
+const featuredTopics = [
+  ['Web Development', 'Exploring modern frontend and backend technologies, frameworks, and development practices.'],
+  ['Artificial Intelligence', 'Learning about AI integration, intelligent applications, automation, and emerging technologies.'],
+  ['Linux & Open Source', 'Sharing Linux experiences, Ubuntu configurations, terminal commands, and open-source tools.'],
+  ['Programming & Problem Solving', 'Practical programming concepts, debugging techniques, and development tips.'],
+  ['Project Development', 'Behind-the-scenes experiences, challenges, architecture, and lessons from building real-world applications.'],
+] as const
+
+const blogArticles = [
+  {
+    number: '01',
+    title: 'Building JARVIS: My Journey Towards a Personal AI Assistant',
+    excerpt: 'Exploring how I designed and developed a personal AI assistant with voice interaction, intelligent conversations, desktop automation, and system integration.',
+    category: 'Artificial Intelligence · Development',
+  },
+  {
+    number: '02',
+    title: 'Why I Switched from Windows to Ubuntu Linux',
+    excerpt: 'My experience moving to Ubuntu, exploring the Linux ecosystem, configuring my development environment, and discovering the power of open-source software.',
+    category: 'Linux · Technology',
+  },
+  {
+    number: '03',
+    title: 'Understanding Full-Stack Web Development',
+    excerpt: 'A practical introduction to frontend development, backend services, APIs, databases, and how different technologies work together to build modern applications.',
+    category: 'Web Development · Programming',
+  },
+  {
+    number: '04',
+    title: 'Building a Personalized Learning Platform with SkillPath',
+    excerpt: 'The concept, planning, architecture, and development journey behind creating a platform that helps learners follow structured learning roadmaps.',
+    category: 'Software Development · Education',
+  },
+  {
+    number: '05',
+    title: 'Getting Started with Python Automation',
+    excerpt: 'Exploring how Python can automate repetitive tasks, interact with system resources, and simplify everyday development workflows.',
+    category: 'Python · Automation',
+  },
 ] as const
 
 const interests = [
@@ -364,11 +405,63 @@ function App() {
           </div>
         </section>
 
+        <section id="blog" className="section section-blog section-anchor">
+          <div className="container">
+            <Reveal>
+              <div className="section-heading-row blog-heading">
+                <div>
+                  <div className="section-kicker">04 / Blog</div>
+                  <h2 className="section-title">My <span>Blog.</span></h2>
+                </div>
+                <p className="section-intro">Thoughts, Tutorials &amp; Technical Insights</p>
+              </div>
+              <p className="blog-intro">Welcome to my blog! This is where I share my journey as a developer, explore new technologies, document my learning experiences, and write about the things I build.</p>
+              <p className="blog-intro">From web development and artificial intelligence to Linux, automation, and software engineering, I share practical knowledge, technical discoveries, and lessons learned along the way.</p>
+            </Reveal>
+
+            <Reveal className="blog-topics-wrap" delay={0.06}>
+              <h3 className="blog-subheading">Featured Topics</h3>
+              <div className="blog-topic-grid">
+                {featuredTopics.map(([title, description], index) => (
+                  <div className="blog-topic" key={title}>
+                    <span className="blog-topic-number">0{index + 1}</span>
+                    <h4>{title}</h4>
+                    <p>{description}</p>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+
+            <Reveal className="blog-articles-wrap" delay={0.08}>
+              <h3 className="blog-subheading">Latest Articles</h3>
+              <div className="blog-articles">
+                {blogArticles.map((article) => (
+                  <article className="blog-card" key={article.number}>
+                    <span className="blog-article-number">{article.number}</span>
+                    <div>
+                      <h4>{article.title}</h4>
+                      <p>{article.excerpt}</p>
+                      <span className="blog-category">{article.category}</span>
+                    </div>
+                    <ArrowUpRight className="blog-card-arrow" size={18} aria-hidden="true" />
+                  </article>
+                ))}
+              </div>
+            </Reveal>
+
+            <Reveal className="blog-next" delay={0.1}>
+              <h3>What’s Next?</h3>
+              <p>Technology never stops evolving, and neither does learning. I’ll continue sharing my experiments, projects, discoveries, and experiences as I grow as a developer.</p>
+              <strong>Keep learning. Keep building. Keep exploring.</strong>
+            </Reveal>
+          </div>
+        </section>
+
         <section id="beyond" className="section section-beyond section-anchor">
           <div className="container">
             <Reveal>
               <div className="beyond-header">
-                <div><div className="section-kicker">04 / Outside work</div><h2 className="section-title">Beyond tech.</h2></div>
+                <div><div className="section-kicker">05 / Outside work</div><h2 className="section-title">Beyond tech.</h2></div>
               </div>
             </Reveal>
             <div className="interest-grid">
@@ -384,7 +477,7 @@ function App() {
 
         <section id="education" className="section section-education section-anchor">
           <div className="container education-grid">
-            <Reveal><div className="section-kicker">05 — THE LEARNING PATH</div><h2 className="section-title">A foundation<br />for <span>what’s next.</span></h2><p className="education-lede">Every step so far has added a new perspective and another reason to keep learning.</p></Reveal>
+            <Reveal><div className="section-kicker">06 — THE LEARNING PATH</div><h2 className="section-title">A foundation<br />for <span>what’s next.</span></h2><p className="education-lede">Every step so far has added a new perspective and another reason to keep learning.</p></Reveal>
             <div className="timeline">
               {education.map((item, index) => <Reveal key={item.degree} delay={index * 0.08}><div className="timeline-item"><span className={`timeline-marker${index === 0 ? ' timeline-marker--active' : ''}`} /><div className="timeline-text"><span className="timeline-period">{item.period || 'Education'}</span><h3>{item.degree}</h3><p>{item.school}</p></div></div></Reveal>)}
             </div>
@@ -394,7 +487,7 @@ function App() {
         <section id="contact" className="section section-contact section-anchor">
           <div className="contact-orb contact-orb--one" /><div className="contact-orb contact-orb--two" />
           <div className="container">
-            <Reveal><div className="section-kicker">06 / Contact</div></Reveal>
+            <Reveal><div className="section-kicker">07 / Contact</div></Reveal>
             <div className="contact-grid">
               <Reveal className="contact-copy">
                 <h2>Get in touch.</h2>
