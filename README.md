@@ -13,7 +13,7 @@ A responsive personal portfolio for Rohit Dhungel, an IT student and technology 
 - Light and dark themes, with the selected theme saved in the browser.
 - Reduced-motion support and keyboard-accessible navigation.
 - Project and profile images can be supplied from `public/images/`.
-- Contact form validates input and opens a prefilled email draft when an address is configured. It does not send or store messages on a server.
+- Contact form validates input and submits messages to Formspree for email delivery.
 - Social and project links are configurable; unset links are not displayed.
 - SEO metadata, Open Graph tags, and a custom favicon.
 
@@ -82,7 +82,7 @@ No live deployment URL is configured.
 
 ## Personalization
 
-Edit `src/config.ts` to configure the email address, social profile URLs, project links, preview image paths, and other portfolio content. Add your portrait as `public/images/profile.jpg`; optional project images are documented in `public/images/README.md`.
+Edit `src/config.ts` to configure the email address, Formspree endpoint, social profile URLs, project links, preview image paths, and other portfolio content. Add your portrait as `public/images/profile.jpg`; optional project images are documented in `public/images/README.md`.
 
 ## Author
 

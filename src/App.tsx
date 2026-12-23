@@ -223,6 +223,7 @@ function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>(() => (
     window.localStorage.getItem('rohit-dev-theme') === 'light' ? 'light' : 'dark'
   ))
+  const [isSubmitting, setIsSubmitting] = useState(false)
   const [formStatus, setFormStatus] = useState('')
   const [formError, setFormError] = useState('')
   const [formValues, setFormValues] = useState({ name: '', email: '', subject: '', message: '' })
@@ -257,19 +258,28 @@ function App() {
     window.localStorage.setItem('rohit-dev-theme', theme)
   }, [theme])
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setFormError('')
     setFormStatus('')
-    if (!siteConfig.email) {
-      setFormError('Contact email is not configured yet. Please use the social links or add an email in src/config.ts.')
-      return
+    setIsSubmitting(true)
+    try {
+      const response = await fetch(siteConfig.contactEndpoint, {
+        method: 'POST',
+        body: new FormData(event.currentTarget),
+        headers: { Accept: 'application/json' },
+      })
+      if (!response.ok) {
+        setFormError('Your message could not be sent. Please try again or email me directly.')
+        return
+      }
+      setFormStatus('Thanks, your message has been sent.')
+      setFormValues({ name: '', email: '', subject: '', message: '' })
+    } catch {
+      setFormError('Unable to send your message. Check your connection and try again.')
+    } finally {
+      setIsSubmitting(false)
     }
-    const subject = encodeURIComponent(formValues.subject)
-    const body = encodeURIComponent(`From: ${formValues.name} (${formValues.email})\n\n${formValues.message}`)
-    window.location.href = `mailto:${siteConfig.email}?subject=${subject}&body=${body}`
-    setFormStatus('Your email app should open with the message ready to send.')
-    setFormValues({ name: '', email: '', subject: '', message: '' })
   }
 
   const closeMenu = () => setMenuOpen(false)
@@ -531,12 +541,14 @@ function App() {
                   </div>
                   <label>Subject<input name="subject" placeholder="What’s on your mind?" required minLength={2} maxLength={120} value={formValues.subject} onChange={(event) => setFormValues({ ...formValues, subject: event.target.value })} /></label>
                   <label>Message<textarea name="message" rows={4} placeholder="Tell me a little about it..." required minLength={10} maxLength={3000} value={formValues.message} onChange={(event) => setFormValues({ ...formValues, message: event.target.value })} /></label>
-                  <button className="button button--primary form-submit" type="submit">Prepare message <Send size={15} /></button>
+                  <button className="button button--primary form-submit" type="submit" disabled={isSubmitting}>
+                    {isSubmitting ? 'Sending...' : 'Send message'} <Send size={15} />
+                  </button>
                   <AnimatePresence mode="wait">
                     {formError && <motion.p role="alert" className="form-feedback form-feedback--error" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>{formError}</motion.p>}
                     {formStatus && <motion.p role="status" className="form-feedback" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>{formStatus}</motion.p>}
                   </AnimatePresence>
-                  <p className="form-note">Your message opens in your email app—nothing is sent or stored on this site.</p>
+                  <p className="form-note">Messages are handled by Formspree and emailed to Rohit.</p>
                 </form>
               </Reveal>
             </div>

@@ -161,6 +161,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .contact-form input:focus, .contact-form textarea:focus { border-color: var(--green); }
 .contact-form textarea { min-height: 84px; resize: vertical; }
 .form-submit { min-height: 35px; margin-top: 3px; cursor: pointer; }
+.form-submit:disabled { cursor: wait; opacity: .7; }
 .form-feedback { margin: 12px 0 0; color: var(--green); font-size: 12px; line-height: 1.6; }
 .form-feedback--error { color: #f09b95; }
 .form-note { margin: 12px 0 0; color: #a5aba1; font-size: 11px; line-height: 1.6; }
