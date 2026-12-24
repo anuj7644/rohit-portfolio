@@ -1,10 +1,12 @@
+'use client'
+
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Braces, Compass, Github, Lightbulb,
   Linkedin, Menu, Moon, Music2, Send, Sparkles, Sun, X,
 } from 'lucide-react'
-import { education, siteConfig, skillGroups } from './config'
+import { education, siteConfig, skillGroups } from '../config'
 
 const navigation = [
   ['Home', 'home'], ['About', 'about'], ['Skills', 'skills'],
@@ -99,6 +101,11 @@ function ProfileVisual({ compact = false }: { compact?: boolean }) {
           <img
             src={siteConfig.profileImage}
             alt="Portrait of Rohit Dhungel"
+            width={768}
+            height={1024}
+            loading={compact ? 'lazy' : 'eager'}
+            fetchPriority={compact ? 'auto' : 'high'}
+            decoding="async"
             onError={() => setImageFailed(true)}
           />
         )}
@@ -133,7 +140,7 @@ function TiltCard({ children, className = '' }: { children: ReactNode; className
 function ProjectPreview({ image, name }: { image: string; name: string }) {
   const [imageFailed, setImageFailed] = useState(false)
   if (image && !imageFailed) {
-    return <img className="project-screenshot" src={image} alt="" loading="lazy" onError={() => setImageFailed(true)} />
+    return <img className="project-screenshot" src={image} alt={`${name} project interface preview`} width={840} height={560} loading="lazy" decoding="async" onError={() => setImageFailed(true)} />
   }
   return <div className="project-preview">{name}</div>
 }
@@ -220,16 +227,14 @@ function App() {
   const [activeSection, setActiveSection] = useState('home')
   const [menuOpen, setMenuOpen] = useState(false)
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
-  const [theme, setTheme] = useState<'dark' | 'light'>(() => (
-    window.localStorage.getItem('rohit-dev-theme') === 'light' ? 'light' : 'dark'
-  ))
+  const [theme, setTheme] = useState<'dark' | 'light'>('dark')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [formStatus, setFormStatus] = useState('')
   const [formError, setFormError] = useState('')
   const [formValues, setFormValues] = useState({ name: '', email: '', subject: '', message: '' })
 
   useEffect(() => {
-    const timeout = window.setTimeout(() => setIsLoading(false), 850)
+    const timeout = window.setTimeout(() => setIsLoading(false), 300)
     return () => window.clearTimeout(timeout)
   }, [])
 
@@ -252,6 +257,11 @@ function App() {
     document.body.classList.toggle('menu-open', menuOpen)
     return () => document.body.classList.remove('menu-open')
   }, [menuOpen])
+
+  useEffect(() => {
+    const savedTheme = window.localStorage.getItem('rohit-dev-theme')
+    if (savedTheme === 'light') setTheme('light')
+  }, [])
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -347,7 +357,7 @@ function App() {
                 <motion.div className="eyebrow" variants={heroItemVariants}>BSc IT student · Technology enthusiast</motion.div>
                 <motion.h1 variants={heroItemVariants}>Rohit<br />Dhungel<span className="heading-period">.</span></motion.h1>
                 <motion.p className="hero-tagline" variants={heroItemVariants}>I build things and learn how they work.</motion.p>
-                <motion.p className="hero-description" variants={heroItemVariants}>I’m a BSc IT student and technology enthusiast passionate about software development, artificial intelligence, web technologies, and building meaningful digital experiences.</motion.p>
+                <motion.p className="hero-description" variants={heroItemVariants}>Rohit Dhungel Developer is a BSc IT student in Nepal interested in frontend and backend development, JavaScript, Python, artificial intelligence, automation, and Linux projects.</motion.p>
                 <motion.div className="hero-actions" variants={heroItemVariants}>
                   <a className="button button--primary" href="#projects">Projects <ArrowDown size={15} /></a>
                   <a className="button button--quiet" href="#contact">Contact <ArrowUpRight size={15} /></a>
@@ -381,8 +391,8 @@ function App() {
               <Reveal className="about-copy" delay={0.08}>
                 <p className="section-overline">About</p>
                 <h2>A little about me.</h2>
-                <p className="body-copy">I’m Rohit Dhungel, currently pursuing a Bachelor of Science in Information Technology at Medhavi College. I enjoy exploring technology, developing software, and understanding how intelligent systems work.</p>
-                <p className="body-copy">My interests include web development, artificial intelligence, automation, Linux, and modern software engineering. I’m always looking for something new to understand—and a useful way to put it into practice.</p>
+                <p className="body-copy">I’m Rohit Dhungel, an IT student in Nepal currently pursuing a Bachelor of Science in Information Technology at Medhavi College. I enjoy frontend and backend development and building practical software.</p>
+                <p className="body-copy">My interests include Python and JavaScript development, artificial intelligence, automation, Linux and Ubuntu, API development, and database systems. I’m always looking for something new to understand—and a useful way to put it into practice.</p>
                 <a className="text-link" href="#education">Education <ArrowRight size={15} /></a>
               </Reveal>
             </div>
