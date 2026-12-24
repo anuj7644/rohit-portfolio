@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: anuj7644/rohit-portfolio
+  branch: main
+
+media_folder: public/images/blog
+public_folder: /images/blog
+
+collections:
+  - name: blog
+    label: Blog Posts
+    label_singular: Blog Post
+    folder: content/blog
+    extension: md
+    format: frontmatter
+    create: true
+    summary: "{{title}} — {{date}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Publication date, name: date, widget: datetime, default: "{{now}}" }
+      - { label: Excerpt, name: excerpt, widget: text }
+      - { label: Category, name: category, widget: string }
+      - { label: Featured image, name: image, widget: image, required: false }
+      - { label: Image alt text, name: image_alt, widget: string, required: false }
+      - { label: Published, name: published, widget: boolean, default: false, required: false }
+      - { label: Body, name: body, widget: richtext }

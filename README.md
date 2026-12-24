@@ -34,12 +34,18 @@ No screenshots are included yet. Add genuine captures of the site here when avai
 ```text
 .
 ├── public/
+│   ├── admin/          # Sveltia CMS UI and configuration
 │   ├── favicon.svg
 │   └── images/          # Add profile and project images here
+├── content/
+│   └── blog/            # Sveltia-managed Markdown posts
 ├── src/
 │   ├── app/
 │   │   ├── layout.tsx   # Metadata, analytics, and document layout
-│   │   └── page.tsx     # Page sections and interactions
+│   │   ├── page.tsx     # Portfolio page sections and interactions
+│   │   └── blog/        # Runtime blog index and post pages
+│   ├── lib/
+│   │   └── blog.ts      # GitHub-backed published post loading and Markdown rendering
 │   ├── config.ts        # Personal details, links, projects, and skills
 │   └── styles.css       # Responsive styles and themes
 ├── next.config.ts       # Next.js configuration
@@ -70,14 +76,13 @@ npm run build
 npm start
 ```
 
-The production static export is generated in `out/`.
+The production build runs on the Next.js server runtime.
 
 ## Deployment
 
-The site can be deployed to any static hosting provider. For Vercel or Netlify, import the repository and use:
+Deploy to Vercel using its detected Next.js framework settings. Do not configure a static output directory; the runtime blog reads published Markdown posts from the public GitHub repository and refreshes the cached content every 60 seconds.
 
-- Build command: `npm run build`
-- Publish directory: `out`
+CMS commits become available on the live site without triggering a deployment. Newly published posts may take up to 60 seconds to appear on the homepage, blog index, and sitemap.
 
 The canonical production URL is `https://www.anujdhungel.com.np`.
 
@@ -119,6 +124,14 @@ Do not use a GTM container ID (`GTM-...`) as `NEXT_PUBLIC_GA4_ID`.
 4. Set `NEXT_PUBLIC_GTM_ID` in Vercel.
 5. In GTM, add a Google Analytics GA4 Configuration tag using `G-FJTPJZC274`.
 6. Set the trigger to `All Pages`, publish the container, and redeploy.
+
+## Publishing blog posts with Sveltia CMS
+
+Open `/admin/` on the deployed site. The CMS stores Markdown posts in `content/blog/` and uploaded images in `public/images/blog/`. Only posts whose **Published** field is enabled appear on the blog, homepage article list, and sitemap.
+
+For local editing, run `npm run dev`, open `http://localhost:5000/admin/` in a Chromium browser, choose **Work with Local Repository**, and select this repository folder. Sveltia saves changes locally for you to review and commit.
+
+For production editing, use Sveltia’s **Sign In with Token** option and create a fine-grained GitHub token limited to `anuj7644/rohit-portfolio` with **Contents: Read and write** permission. Do not put that personal token in `.env` or commit it; Sveltia stores it in the browser. Saving a published post to `main` updates the live site automatically; cached content refreshes within 60 seconds without a deployment.
 
 ## Personalization
 
