@@ -15,22 +15,24 @@ export async function generateMetadata(
   if (!post) return {}
 
   const canonical = `${siteUrl}/blog/${post.slug}/`
+  const title = post.seoTitle || post.title
+  const description = post.seoDescription || post.excerpt
   return {
-    title: post.title,
-    description: post.excerpt,
+    title,
+    description,
     alternates: { canonical },
     openGraph: {
       type: 'article',
       url: canonical,
-      title: post.title,
-      description: post.excerpt,
+      title,
+      description,
       publishedTime: post.date,
       ...(post.image ? { images: [{ url: post.image, alt: post.imageAlt || post.title }] } : {}),
     },
     twitter: {
       card: post.image ? 'summary_large_image' : 'summary',
-      title: post.title,
-      description: post.excerpt,
+      title,
+      description,
       ...(post.image ? { images: [post.image] } : {}),
     },
   }
@@ -52,7 +54,7 @@ export default async function BlogPostPage(
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: post.title,
-    description: post.excerpt,
+    description: post.seoDescription || post.excerpt,
     datePublished: post.date,
     author: { '@type': 'Person', name: 'Rohit Dhungel', url: siteUrl },
     mainEntityOfPage: canonical,
@@ -82,7 +84,11 @@ export default async function BlogPostPage(
             className="blog-post-image"
             src={post.image}
             alt={post.imageAlt || post.title}
+            width={1672}
+            height={941}
             loading="eager"
+            fetchPriority="high"
+            decoding="async"
           />
         )}
         <div className="blog-post-content" dangerouslySetInnerHTML={{ __html: post.bodyHtml }} />

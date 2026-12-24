@@ -2,9 +2,11 @@
 title: How to Install Ubuntu on Your PC – A Complete Beginner's Guide
 date: "2026-12-24T11:08:00+05:45"
 excerpt: A beginner-friendly walkthrough of downloading Ubuntu, creating a bootable USB, installing the system, and completing essential first steps.
+seo_title: "Install Ubuntu on PC: Beginner's Guide | ROHIT.DEV"
+seo_description: Learn how to install Ubuntu on your PC, create a bootable USB, choose safe installation options, and finish setup with this beginner-friendly guide.
 category: Linux & Operating Systems
-image: ''
-image_alt: ''
+image: /images/blog/ubuntu-open-source-open-possibilities.webp
+image_alt: Ubuntu desktop on a laptop beside Ubuntu branding and the text “Open Source. Open Possibilities.”
 published: true
 ---
 

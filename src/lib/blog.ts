@@ -17,6 +17,8 @@ export type BlogPost = {
   title: string
   date: string
   excerpt: string
+  seoTitle: string
+  seoDescription: string
   category: string
   image: string
   imageAlt: string
@@ -73,6 +75,8 @@ async function parsePost(fileName: string): Promise<BlogPost | null> {
     title,
     date,
     excerpt,
+    seoTitle: typeof data.seo_title === 'string' ? data.seo_title.trim() : '',
+    seoDescription: typeof data.seo_description === 'string' ? data.seo_description.trim() : '',
     category: typeof data.category === 'string' ? data.category.trim() : '',
     image: typeof data.image === 'string' ? data.image : '',
     imageAlt: typeof data.image_alt === 'string' ? data.image_alt : '',
@@ -90,7 +94,14 @@ export async function getPublishedPosts(): Promise<BlogPost[]> {
 
 export async function getBlogSummaries(): Promise<BlogSummary[]> {
   const posts = await getPublishedPosts()
-  return posts.map(({ bodyHtml: _bodyHtml, image: _image, imageAlt: _imageAlt, ...summary }) => summary)
+  return posts.map(({
+    bodyHtml: _bodyHtml,
+    image: _image,
+    imageAlt: _imageAlt,
+    seoTitle: _seoTitle,
+    seoDescription: _seoDescription,
+    ...summary
+  }) => summary)
 }
 
 export async function getPublishedPost(slug: string): Promise<BlogPost | undefined> {
