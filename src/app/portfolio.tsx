@@ -296,7 +296,6 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
                 {label}{activeSection === id && <motion.span layoutId="nav-indicator" className="nav-indicator" />}
               </a>
             ))}
-            <a className="nav-link" href="/about-rohit-dhungel/" onClick={closeMenu}>Profile</a>
             <button
               className="theme-toggle"
               type="button"
@@ -332,7 +331,6 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
                 <motion.p className="hero-description" variants={heroItemVariants}>I’m studying Information Technology at Medhavi College in Nepal and building frontend and backend software projects. My interests include artificial intelligence, automation, databases, Linux, and Ubuntu.</motion.p>
                 <motion.div className="hero-actions" variants={heroItemVariants}>
                   <a className="button button--primary" href="#projects">Projects <ArrowDown size={15} /></a>
-                  <a className="button button--quiet" href="/about-rohit-dhungel/">About Rohit <ArrowUpRight size={14} /></a>
                   <a className="button button--quiet" href="#contact">Contact <ArrowUpRight size={15} /></a>
                 </motion.div>
                 <motion.div className="hero-bottom" variants={heroItemVariants}>
@@ -369,7 +367,6 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
                 <p className="body-copy">I’m Rohit Dhungel, an IT student in Nepal currently pursuing a Bachelor of Science in Information Technology at Medhavi College. I enjoy frontend and backend development and building practical software.</p>
                 <p className="body-copy">My interests include Python and JavaScript development, artificial intelligence, automation, Linux and Ubuntu, API development, and database systems. I’m always looking for something new to understand—and a useful way to put it into practice.</p>
                 <a className="text-link" href="#education">Education <ArrowRight size={15} /></a>
-                <a className="text-link" href="/about-rohit-dhungel/">Read my full profile <ArrowUpRight size={15} /></a>
               </Reveal>
             </div>
           </div>
@@ -569,7 +566,7 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
           <p>Designed &amp; built with curiosity by Rohit Dhungel.</p>
           <div className="footer-socials"><SocialLink href={siteConfig.socials.github} label="GitHub"><Github size={16} /></SocialLink><SocialLink href={siteConfig.socials.linkedin} label="LinkedIn"><Linkedin size={16} /></SocialLink><SocialLink href={siteConfig.socials.instagram} label="Instagram"><Instagram size={16} /></SocialLink><SocialLink href={siteConfig.socials.facebook} label="Facebook"><Facebook size={16} /></SocialLink></div>
         </div>
-        <div className="container footer-bottom"><span>© {new Date().getFullYear()} Rohit Dhungel</span><div>{navigation.map(([label, id]) => <a href={`#${id}`} key={id}>{label}</a>)}<a href="/about-rohit-dhungel/">Profile</a></div><a className="back-top" href="#home" aria-label="Back to top"><ArrowDown size={15} /></a></div>
+        <div className="container footer-bottom"><span>© {new Date().getFullYear()} Rohit Dhungel</span><div>{navigation.map(([label, id]) => <a href={`#${id}`} key={id}>{label}</a>)}</div><a className="back-top" href="#home" aria-label="Back to top"><ArrowDown size={15} /></a></div>
       </footer>
       <AnimatePresence>
         {selectedProject && <ProjectDetailsDialog key={selectedProject.name} project={selectedProject} onClose={closeProjectDetails} />}

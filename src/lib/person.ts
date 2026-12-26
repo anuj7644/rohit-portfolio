@@ -35,5 +35,5 @@ export const personSchema = {
     'Software Development',
   ],
   sameAs: Object.values(siteConfig.socials).filter((url) => url.length > 0),
-  mainEntityOfPage: absoluteUrl('/about-rohit-dhungel/'),
+  mainEntityOfPage: absoluteUrl('/'),
 }

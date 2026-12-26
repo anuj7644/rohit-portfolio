@@ -22,7 +22,7 @@ export async function generateMetadata(
     title,
     description,
     alternates: { canonical },
-    authors: [{ name: 'Rohit Dhungel', url: absoluteUrl('/about-rohit-dhungel/') }],
+    authors: [{ name: 'Rohit Dhungel', url: absoluteUrl('/') }],
     openGraph: {
       type: 'article',
       url: canonical,
@@ -141,7 +141,7 @@ export default async function BlogPostPage(
         <h1>{post.title}</h1>
         <p className="blog-post-excerpt">{post.excerpt}</p>
         <p className="blog-post-byline">
-          By <Link href="/about-rohit-dhungel/">Rohit Dhungel</Link>
+          By <Link href="/">Rohit Dhungel</Link>
           <span>Published <time dateTime={post.date}>{formatDate(post.date)}</time></span>
           <span>Updated <time dateTime={post.dateModified}>{formatDate(post.dateModified)}</time></span>
         </p>

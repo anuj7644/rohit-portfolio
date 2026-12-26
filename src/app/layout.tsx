@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   description:
     'Rohit Dhungel is a software developer and IT student at Medhavi College in Nepal, exploring web development, Python, AI, automation, and Linux.',
   applicationName: 'ROHIT.DEV',
-  authors: [{ name: 'Rohit Dhungel', url: absoluteUrl('/about-rohit-dhungel/') }],
+  authors: [{ name: 'Rohit Dhungel', url: absoluteUrl('/') }],
   creator: 'Rohit Dhungel',
   publisher: 'Rohit Dhungel',
   robots: {
