@@ -326,7 +326,7 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
                 animate={reducedMotion ? undefined : 'visible'}
                 variants={heroContainerVariants}
               >
-                <motion.div className="eyebrow" variants={heroItemVariants}>Software Developer · IT Student · Tech Enthusiast</motion.div>
+                <motion.div className="eyebrow" variants={heroItemVariants}>Software Developer | IT Student | Tech Enthusiast</motion.div>
                 <motion.h1 variants={heroItemVariants}>Rohit<br />Dhungel<span className="heading-period">.</span></motion.h1>
                 <motion.p className="hero-tagline" variants={heroItemVariants}>I build software with JavaScript, Python, PHP, and SQL.</motion.p>
                 <motion.p className="hero-description" variants={heroItemVariants}>I’m studying Information Technology at Medhavi College in Nepal and building frontend and backend software projects. My interests include artificial intelligence, automation, databases, Linux, and Ubuntu.</motion.p>
