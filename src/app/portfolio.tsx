@@ -461,7 +461,7 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
                       <p>{article.excerpt}</p>
                       <span className="blog-category">
                         {article.category && `${article.category} · `}
-                        {new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(article.date))}
+                        {new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(article.date))}
                       </span>
                     </div>
                     <ArrowUpRight className="blog-card-arrow" size={18} aria-hidden="true" />

@@ -1,6 +1,6 @@
 ---
 title: "Artificial Intelligence and Its Impact on Modern Technology"
-date: "2026-12-26T16:09:41+05:45"
+date: "2026-12-10T16:09:41+05:45"
 excerpt: Explore artificial intelligence, machine learning, deep learning, real-world AI applications, advantages, challenges, and the future of technology.
 seo_title: "Artificial Intelligence and Its Impact on Modern Technology"
 seo_description: Explore artificial intelligence, machine learning, deep learning, real-world AI applications, advantages, challenges, and the future of technology.

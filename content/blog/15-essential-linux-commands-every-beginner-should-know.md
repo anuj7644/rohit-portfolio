@@ -1,6 +1,6 @@
 ---
 title: "15 Essential Linux Commands Every Beginner Should Know"
-date: "2026-12-26T16:02:44+05:45"
+date: "2026-12-03T16:02:44+05:45"
 excerpt: Learn 15 essential Linux commands for beginners, including file management, directory navigation, system updates, and disk monitoring.
 seo_title: "15 Essential Linux Commands Every Beginner Should Know"
 seo_description: Learn 15 essential Linux commands for beginners, including file management, directory navigation, system updates, and disk monitoring.

@@ -1,6 +1,6 @@
 ---
 title: "Introduction to Cybersecurity: Protecting Your Digital World"
-date: "2026-12-26T16:14:16+05:45"
+date: "2026-12-19T16:14:16+05:45"
 excerpt: Learn cybersecurity fundamentals, common cyber threats, phishing, malware, firewalls, encryption, and practical tips to protect your digital information.
 seo_title: "Introduction to Cybersecurity: Protecting Your Digital World"
 seo_description: Learn cybersecurity fundamentals, common cyber threats, phishing, malware, firewalls, encryption, and practical tips to protect your digital information.
