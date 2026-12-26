@@ -1,14 +1,16 @@
 import type { MetadataRoute } from 'next'
+import { absoluteUrl } from '../lib/site'
 
 export const dynamic = 'force-static'
 
 export default function robots(): MetadataRoute.Robots {
-  const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') ||
-    'https://www.anujdhungel.com.np'
-
   return {
-    rules: { userAgent: '*', allow: '/' },
-    sitemap: `${siteUrl}/sitemap.xml`,
+    rules: [
+      { userAgent: 'Googlebot', allow: '/' },
+      { userAgent: 'OAI-SearchBot', allow: '/' },
+      { userAgent: 'GPTBot', allow: '/' },
+      { userAgent: '*', allow: '/' },
+    ],
+    sitemap: absoluteUrl('/sitemap.xml'),
   }
 }

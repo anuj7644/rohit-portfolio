@@ -171,4 +171,4 @@ If you are starting your journey with Linux, take your time, experiment with dif
 
 ## About the Author
 
-I'm Rohit Dhungel, an IT student and technology enthusiast interested in Linux, web development, artificial intelligence, and automation. Through this blog, I share practical tutorials and technical knowledge based on my learning and development journey.
+I'm [Rohit Dhungel](/about-rohit-dhungel/), a software developer, IT student, and technology enthusiast interested in Linux, web development, artificial intelligence, and automation. Through this blog, I share practical tutorials and technical knowledge based on my learning and development journey.

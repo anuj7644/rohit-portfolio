@@ -3,8 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPublishedPosts } from '../../../lib/blog'
-
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.anujdhungel.com.np').replace(/\/+$/, '')
+import { absoluteUrl, personId, websiteId } from '../../../lib/site'
 
 export const dynamic = 'force-dynamic'
 
@@ -15,15 +14,15 @@ export async function generateMetadata(
   const post = (await getPublishedPosts()).find((publishedPost) => publishedPost.slug === slug)
   if (!post) return {}
 
-  const canonical = `${siteUrl}/blog/${post.slug}/`
+  const canonical = absoluteUrl(`/blog/${post.slug}/`)
   const title = post.seoTitle || post.title
   const description = post.seoDescription || post.excerpt
-  const image = post.image ? new URL(post.image, `${siteUrl}/`).toString() : undefined
+  const image = post.image ? absoluteUrl(post.image) : undefined
   return {
     title,
     description,
     alternates: { canonical },
-    authors: [{ name: 'Rohit Dhungel', url: siteUrl }],
+    authors: [{ name: 'Rohit Dhungel', url: absoluteUrl('/about-rohit-dhungel/') }],
     openGraph: {
       type: 'article',
       url: canonical,
@@ -63,8 +62,8 @@ export default async function BlogPostPage(
   const post = posts.find((publishedPost) => publishedPost.slug === slug)
   if (!post) notFound()
 
-  const canonical = `${siteUrl}/blog/${post.slug}/`
-  const image = post.image ? new URL(post.image, `${siteUrl}/`).toString() : undefined
+  const canonical = absoluteUrl(`/blog/${post.slug}/`)
+  const image = post.image ? absoluteUrl(post.image) : undefined
   const relatedSlugs: Record<string, string[]> = {
     'how-to-install-ubuntu-on-your-pc': [
       '15-essential-linux-commands-every-beginner-should-know',
@@ -99,10 +98,10 @@ export default async function BlogPostPage(
         description: post.seoDescription || post.excerpt,
         datePublished: post.date,
         dateModified: post.dateModified,
-        author: { '@id': `${siteUrl}#person` },
-        publisher: { '@id': `${siteUrl}#person` },
+        author: { '@id': personId },
+        publisher: { '@id': personId },
         mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
-        isPartOf: { '@id': `${siteUrl}#website` },
+        isPartOf: { '@id': websiteId },
         articleSection: post.category,
         inLanguage: 'en',
         ...(image ? { image: [image] } : {}),
@@ -110,8 +109,8 @@ export default async function BlogPostPage(
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
-          { '@type': 'ListItem', position: 2, name: 'Blog', item: `${siteUrl}/blog/` },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl('/') },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: absoluteUrl('/blog/') },
           { '@type': 'ListItem', position: 3, name: post.title, item: canonical },
         ],
       },
@@ -142,7 +141,7 @@ export default async function BlogPostPage(
         <h1>{post.title}</h1>
         <p className="blog-post-excerpt">{post.excerpt}</p>
         <p className="blog-post-byline">
-          By <Link href="/#about">Rohit Dhungel</Link>
+          By <Link href="/about-rohit-dhungel/">Rohit Dhungel</Link>
           <span>Published <time dateTime={post.date}>{formatDate(post.date)}</time></span>
           <span>Updated <time dateTime={post.dateModified}>{formatDate(post.dateModified)}</time></span>
         </p>

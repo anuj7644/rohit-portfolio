@@ -2,16 +2,15 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { getPublishedPosts } from '../../lib/blog'
-
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.anujdhungel.com.np').replace(/\/+$/, '')
+import { absoluteUrl } from '../../lib/site'
 
 export const metadata: Metadata = {
   title: 'Developer Blog | ROHIT.DEV',
   description: 'Practical beginner-friendly guides by Rohit Dhungel on Ubuntu, Linux commands, artificial intelligence, and cybersecurity.',
-  alternates: { canonical: `${siteUrl}/blog/` },
+  alternates: { canonical: absoluteUrl('/blog/') },
   openGraph: {
     type: 'website',
-    url: `${siteUrl}/blog/`,
+    url: absoluteUrl('/blog/'),
     siteName: 'ROHIT.DEV',
     title: 'Developer Blog | ROHIT.DEV',
     description: 'Practical beginner-friendly guides on Ubuntu, Linux commands, artificial intelligence, and cybersecurity.',

@@ -1,27 +1,29 @@
 import type { MetadataRoute } from 'next'
 import { getPublishedPosts } from '../lib/blog'
+import { absoluteUrl } from '../lib/site'
 
 export const dynamic = 'force-dynamic'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') ||
-    'https://www.anujdhungel.com.np'
-
   const posts = await getPublishedPosts()
   return [
     {
-      url: `${siteUrl}/`,
+      url: absoluteUrl('/'),
       changeFrequency: 'monthly',
       priority: 1,
     },
     {
-      url: `${siteUrl}/blog/`,
+      url: absoluteUrl('/blog/'),
       changeFrequency: 'monthly',
       priority: 0.6,
     },
+    {
+      url: absoluteUrl('/about-rohit-dhungel/'),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
     ...posts.map((post) => ({
-      url: `${siteUrl}/blog/${post.slug}/`,
+      url: absoluteUrl(`/blog/${post.slug}/`),
       lastModified: new Date(post.dateModified),
       changeFrequency: 'monthly' as const,
       priority: 0.7,

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, Braces, Compass, Github, Lightbulb,
+  ArrowDown, ArrowRight, ArrowUpRight, Braces, Compass, Facebook, Github, Instagram, Lightbulb,
   Linkedin, Menu, Moon, Music2, Send, Sparkles, Sun, X,
 } from 'lucide-react'
 import Image from 'next/image'
@@ -67,11 +67,12 @@ function ProfileVisual({ compact = false }: { compact?: boolean }) {
     <div className={`profile-visual${compact ? ' profile-visual--compact' : ''}`}>
       <div className="profile-ring">
         {!imageFailed && (
-          <img
+          <Image
             src={siteConfig.profileImage}
             alt="Portrait of Rohit Dhungel"
             width={768}
             height={1024}
+            sizes={compact ? '128px' : '(max-width: 680px) 180px, 266px'}
             loading={compact ? 'lazy' : 'eager'}
             fetchPriority={compact ? 'auto' : 'high'}
             decoding="async"
@@ -84,7 +85,7 @@ function ProfileVisual({ compact = false }: { compact?: boolean }) {
   )
 }
 
-function TiltCard({ children, className = '' }: { children: ReactNode; className?: string }) {
+function TiltCard({ children, className = '', id }: { children: ReactNode; className?: string; id?: string }) {
   const ref = useRef<HTMLElement | null>(null)
   const reducedMotion = useReducedMotion()
   const { scrollYProgress } = useScroll({
@@ -98,6 +99,7 @@ function TiltCard({ children, className = '' }: { children: ReactNode; className
   return (
     <motion.article
       ref={ref}
+      id={id}
       className={`tilt-card ${className}`}
       style={reducedMotion ? undefined : { rotateX, rotateY, z, transformPerspective: 900 }}
     >
@@ -294,6 +296,7 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
                 {label}{activeSection === id && <motion.span layoutId="nav-indicator" className="nav-indicator" />}
               </a>
             ))}
+            <a className="nav-link" href="/about-rohit-dhungel/" onClick={closeMenu}>Profile</a>
             <button
               className="theme-toggle"
               type="button"
@@ -323,18 +326,21 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
                 animate={reducedMotion ? undefined : 'visible'}
                 variants={heroContainerVariants}
               >
-                <motion.div className="eyebrow" variants={heroItemVariants}>BSc IT student · Technology enthusiast</motion.div>
+                <motion.div className="eyebrow" variants={heroItemVariants}>Software Developer · IT Student · Tech Enthusiast</motion.div>
                 <motion.h1 variants={heroItemVariants}>Rohit<br />Dhungel<span className="heading-period">.</span></motion.h1>
-                <motion.p className="hero-tagline" variants={heroItemVariants}>I build things and learn how they work.</motion.p>
-                <motion.p className="hero-description" variants={heroItemVariants}>Rohit Dhungel Developer is a BSc IT student in Nepal interested in frontend and backend development, JavaScript, Python, artificial intelligence, automation, and Linux projects.</motion.p>
+                <motion.p className="hero-tagline" variants={heroItemVariants}>I build software with JavaScript, Python, PHP, and SQL.</motion.p>
+                <motion.p className="hero-description" variants={heroItemVariants}>I’m studying Information Technology at Medhavi College in Nepal and building frontend and backend software projects. My interests include artificial intelligence, automation, databases, Linux, and Ubuntu.</motion.p>
                 <motion.div className="hero-actions" variants={heroItemVariants}>
                   <a className="button button--primary" href="#projects">Projects <ArrowDown size={15} /></a>
+                  <a className="button button--quiet" href="/about-rohit-dhungel/">About Rohit <ArrowUpRight size={14} /></a>
                   <a className="button button--quiet" href="#contact">Contact <ArrowUpRight size={15} /></a>
                 </motion.div>
                 <motion.div className="hero-bottom" variants={heroItemVariants}>
                   <div className="social-row" aria-label="Social profiles">
                     <SocialLink href={siteConfig.socials.github} label="GitHub"><Github size={17} /></SocialLink>
                     <SocialLink href={siteConfig.socials.linkedin} label="LinkedIn"><Linkedin size={17} /></SocialLink>
+                    <SocialLink href={siteConfig.socials.instagram} label="Instagram"><Instagram size={17} /></SocialLink>
+                    <SocialLink href={siteConfig.socials.facebook} label="Facebook"><Facebook size={17} /></SocialLink>
                   </div>
                 </motion.div>
               </motion.div>
@@ -363,6 +369,7 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
                 <p className="body-copy">I’m Rohit Dhungel, an IT student in Nepal currently pursuing a Bachelor of Science in Information Technology at Medhavi College. I enjoy frontend and backend development and building practical software.</p>
                 <p className="body-copy">My interests include Python and JavaScript development, artificial intelligence, automation, Linux and Ubuntu, API development, and database systems. I’m always looking for something new to understand—and a useful way to put it into practice.</p>
                 <a className="text-link" href="#education">Education <ArrowRight size={15} /></a>
+                <a className="text-link" href="/about-rohit-dhungel/">Read my full profile <ArrowUpRight size={15} /></a>
               </Reveal>
             </div>
           </div>
@@ -401,10 +408,14 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
             <div className="projects-grid">
               {siteConfig.projects.map((project, index) => (
                 <Reveal key={project.name} className={project.featured ? 'project-reveal project-reveal--featured' : 'project-reveal'} delay={index * 0.06}>
-                  <TiltCard className={`project-card${project.featured ? ' project-card--featured' : ''}`}>
+                  <TiltCard
+                    id={`project-${project.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+                    className={`project-card${project.featured ? ' project-card--featured' : ''}`}
+                  >
                     <div className="project-art"><ProjectPreview name={project.name} image={project.previewImage} /></div>
                     <div className="project-details">
                       <div className="project-title-line"><div><p>{project.subtitle}</p><h3>{project.name}</h3></div><div className="project-links">{project.url && <a href={project.url} target="_blank" rel="noreferrer" aria-label={`View ${project.name} on GitHub`}><Github size={17} /></a>}{project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noreferrer" aria-label={`Open ${project.name} live demo`}><ArrowUpRight size={17} /></a>}</div></div>
+                      {'status' in project && <p className="project-status">Status: {project.status}</p>}
                       <p className="project-description">{project.description}</p>
                       <div className="project-tech">{project.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div>
                       <button className="project-detail-button" type="button" onClick={() => setSelectedProject(project)}>
@@ -525,6 +536,8 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
                 <div className="contact-socials">
                   <SocialLink href={siteConfig.socials.github} label="GitHub"><Github size={17} /></SocialLink>
                   <SocialLink href={siteConfig.socials.linkedin} label="LinkedIn"><Linkedin size={17} /></SocialLink>
+                  <SocialLink href={siteConfig.socials.instagram} label="Instagram"><Instagram size={17} /></SocialLink>
+                  <SocialLink href={siteConfig.socials.facebook} label="Facebook"><Facebook size={17} /></SocialLink>
                 </div>
               </Reveal>
               <Reveal className="contact-form-wrap" delay={0.1}>
@@ -554,9 +567,9 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
         <div className="container footer-main">
           <a className="brand footer-brand" href="#home"><span className="brand-mark">R<span>.</span></span><span className="brand-name">{siteConfig.brand}</span></a>
           <p>Designed &amp; built with curiosity by Rohit Dhungel.</p>
-          <div className="footer-socials"><SocialLink href={siteConfig.socials.github} label="GitHub"><Github size={16} /></SocialLink><SocialLink href={siteConfig.socials.linkedin} label="LinkedIn"><Linkedin size={16} /></SocialLink></div>
+          <div className="footer-socials"><SocialLink href={siteConfig.socials.github} label="GitHub"><Github size={16} /></SocialLink><SocialLink href={siteConfig.socials.linkedin} label="LinkedIn"><Linkedin size={16} /></SocialLink><SocialLink href={siteConfig.socials.instagram} label="Instagram"><Instagram size={16} /></SocialLink><SocialLink href={siteConfig.socials.facebook} label="Facebook"><Facebook size={16} /></SocialLink></div>
         </div>
-        <div className="container footer-bottom"><span>© {new Date().getFullYear()} Rohit Dhungel</span><div>{navigation.map(([label, id]) => <a href={`#${id}`} key={id}>{label}</a>)}</div><a className="back-top" href="#home" aria-label="Back to top"><ArrowDown size={15} /></a></div>
+        <div className="container footer-bottom"><span>© {new Date().getFullYear()} Rohit Dhungel</span><div>{navigation.map(([label, id]) => <a href={`#${id}`} key={id}>{label}</a>)}<a href="/about-rohit-dhungel/">Profile</a></div><a className="back-top" href="#home" aria-label="Back to top"><ArrowDown size={15} /></a></div>
       </footer>
       <AnimatePresence>
         {selectedProject && <ProjectDetailsDialog key={selectedProject.name} project={selectedProject} onClose={closeProjectDetails} />}

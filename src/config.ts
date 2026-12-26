@@ -6,8 +6,10 @@ export const siteConfig = {
   location: '',
   profileImage: '/images/profile.webp',
   socials: {
-    github: '',
+    github: 'https://github.com/anuj7644',
     linkedin: '',
+    instagram: 'https://www.instagram.com/rohit_dhungel_/',
+    facebook: 'https://www.facebook.com/dhungelrohit',
   },
   projects: [
     {
@@ -31,6 +33,7 @@ export const siteConfig = {
       ],
       technologies: ['React', 'TypeScript', 'Python', 'FastAPI', 'Fastify', 'PostgreSQL', 'Supabase', 'WebSockets', 'Linux'],
       role: 'Full-Stack Development, AI Integration & System Architecture',
+      status: 'In development',
       url: '',
       demoUrl: '',
       previewImage: '/images/Jarvis-img.webp',
@@ -58,6 +61,7 @@ export const siteConfig = {
       ],
       technologies: ['React', 'Node.js', 'Python', 'PostgreSQL', 'AI Integration'],
       role: 'Full-Stack Development & Project Design',
+      status: 'Concept',
       url: '',
       demoUrl: '',
       previewImage: '/images/Skillpath.webp',

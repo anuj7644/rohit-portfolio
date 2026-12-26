@@ -1,11 +1,10 @@
 import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
+import { personSchema } from '../lib/person'
+import { absoluteUrl, personId, siteUrl, websiteId } from '../lib/site'
 import '../styles.css'
 
-const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL
-const canonicalUrl =
-  configuredSiteUrl?.replace(/\/+$/, '') ||
-  'https://www.anujdhungel.com.np'
+const canonicalUrl = siteUrl
 const googleVerification = process.env.GOOGLE_SITE_VERIFICATION
 const configuredTagManagerId = process.env.NEXT_PUBLIC_GTM_ID
 const googleTagManagerId =
@@ -19,15 +18,15 @@ const ga4MeasurementId =
     : 'G-FJTPJZC274'
 
 export const metadata: Metadata = {
-  ...(canonicalUrl ? { metadataBase: new URL(canonicalUrl) } : {}),
-  title: 'Rohit Dhungel | Developer Portfolio in Nepal',
+  metadataBase: new URL(canonicalUrl),
+  title: 'Rohit Dhungel | Software Developer & IT Student in Nepal',
   ...(googleVerification
     ? { verification: { google: googleVerification } }
     : {}),
   description:
-    'Rohit Dhungel is an IT student in Nepal building frontend and backend projects, Python automation, AI applications, and Linux-powered software.',
+    'Rohit Dhungel is a software developer and IT student at Medhavi College in Nepal, exploring web development, Python, AI, automation, and Linux.',
   applicationName: 'ROHIT.DEV',
-  authors: [{ name: 'Rohit Dhungel' }],
+  authors: [{ name: 'Rohit Dhungel', url: absoluteUrl('/about-rohit-dhungel/') }],
   creator: 'Rohit Dhungel',
   publisher: 'Rohit Dhungel',
   robots: {
@@ -41,15 +40,15 @@ export const metadata: Metadata = {
       'max-video-preview': -1,
     },
   },
-  alternates: { canonical: canonicalUrl },
+  alternates: { canonical: absoluteUrl('/') },
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: canonicalUrl,
+    url: absoluteUrl('/'),
     siteName: 'ROHIT.DEV',
-    title: 'Rohit Dhungel | Developer Portfolio in Nepal',
+    title: 'Rohit Dhungel | Software Developer & IT Student in Nepal',
     description:
-      "Explore Rohit Dhungel's web development, backend, Python, AI, automation, and Linux projects.",
+      "Explore Rohit Dhungel's software development, education, Python, AI, automation, Linux, and portfolio projects.",
     images: [
       {
         url: '/images/profile.webp',
@@ -61,9 +60,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Rohit Dhungel | Developer Portfolio in Nepal',
+    title: 'Rohit Dhungel | Software Developer & IT Student in Nepal',
     description:
-      "Explore Rohit Dhungel's web development, backend, Python, AI, automation, and Linux projects.",
+      "Explore Rohit Dhungel's software development, education, Python, AI, automation, Linux, and portfolio projects.",
     images: ['/images/profile.webp'],
   },
   icons: {
@@ -81,47 +80,25 @@ export const viewport: Viewport = {
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'Person',
-      '@id': `${canonicalUrl}#person`,
-      name: 'Rohit Dhungel',
-      url: canonicalUrl,
-      image: `${canonicalUrl}/images/profile.webp`,
-      email: 'mailto:rohitdhungel9741@gmail.com',
-      jobTitle: 'IT Student and Software Developer',
-      description:
-        'IT student in Nepal interested in web development, backend development, Python, JavaScript, AI, automation, and Linux.',
-      knowsAbout: [
-        'Web Development',
-        'Frontend Development',
-        'Backend Development',
-        'JavaScript',
-        'Python',
-        'Artificial Intelligence',
-        'Automation',
-        'Linux',
-        'Ubuntu',
-        'Database Management',
-      ],
-    },
+    personSchema,
     {
       '@type': 'WebSite',
-      '@id': `${canonicalUrl}#website`,
-      url: canonicalUrl,
+      '@id': websiteId,
+      url: absoluteUrl('/'),
       name: 'ROHIT.DEV',
       description: 'Personal developer portfolio of Rohit Dhungel.',
       inLanguage: 'en',
-      publisher: { '@id': `${canonicalUrl}#person` },
+      publisher: { '@id': personId },
     },
     {
       '@type': 'WebPage',
-      '@id': `${canonicalUrl}#webpage`,
-      url: canonicalUrl,
-      name: 'Rohit Dhungel | Developer Portfolio in Nepal',
+      '@id': `${absoluteUrl('/')}#webpage`,
+      url: absoluteUrl('/'),
+      name: 'Rohit Dhungel | Software Developer & IT Student in Nepal',
       description:
-        "Personal portfolio showcasing Rohit Dhungel's development skills and technology projects.",
-      isPartOf: { '@id': `${canonicalUrl}#website` },
-      about: { '@id': `${canonicalUrl}#person` },
+        "Personal portfolio of Rohit Dhungel, a software developer and IT student in Nepal.",
+      isPartOf: { '@id': websiteId },
+      about: { '@id': personId },
       inLanguage: 'en',
     },
   ],
