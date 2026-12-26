@@ -4,7 +4,7 @@ import { absoluteUrl, personId } from './site'
 export const personSchema = {
   '@type': 'Person',
   '@id': personId,
-  name: 'Rohit Dhungel',
+  name: 'Anuj Dhungel',
   url: absoluteUrl('/'),
   image: absoluteUrl(siteConfig.profileImage),
   email: `mailto:${siteConfig.email}`,

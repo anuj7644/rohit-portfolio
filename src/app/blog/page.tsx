@@ -5,19 +5,19 @@ import { getPublishedPosts } from '../../lib/blog'
 import { absoluteUrl } from '../../lib/site'
 
 export const metadata: Metadata = {
-  title: 'Developer Blog | ROHIT.DEV',
-  description: 'Practical beginner-friendly guides by Rohit Dhungel on Ubuntu, Linux commands, artificial intelligence, and cybersecurity.',
+  title: 'Developer Blog | ANUJ.DEV',
+  description: 'Practical beginner-friendly guides by Anuj Dhungel on Ubuntu, Linux commands, artificial intelligence, and cybersecurity.',
   alternates: { canonical: absoluteUrl('/blog/') },
   openGraph: {
     type: 'website',
     url: absoluteUrl('/blog/'),
-    siteName: 'ROHIT.DEV',
-    title: 'Developer Blog | ROHIT.DEV',
+    siteName: 'ANUJ.DEV',
+    title: 'Developer Blog | ANUJ.DEV',
     description: 'Practical beginner-friendly guides on Ubuntu, Linux commands, artificial intelligence, and cybersecurity.',
   },
   twitter: {
     card: 'summary',
-    title: 'Developer Blog | ROHIT.DEV',
+    title: 'Developer Blog | ANUJ.DEV',
     description: 'Practical beginner-friendly guides on Ubuntu, Linux commands, artificial intelligence, and cybersecurity.',
   },
 }
@@ -36,15 +36,15 @@ export default async function BlogIndexPage() {
       <div className="container">
         <header className="blog-page-header">
           <Link className="brand" href="/">
-            <span className="brand-mark">R<span>.</span></span>
-            <span className="brand-name">Rohit Dhungel</span>
+            <span className="brand-mark">A<span>.</span></span>
+            <span className="brand-name">Anuj Dhungel</span>
           </Link>
           <nav aria-label="Blog navigation">
             <Link href="/#home">Home</Link>
             <Link href="/#contact">Contact</Link>
           </nav>
         </header>
-        <p className="section-kicker">ROHIT.DEV / WRITING</p>
+        <p className="section-kicker">ANUJ.DEV / WRITING</p>
         <h1 className="section-title">Developer blog.</h1>
         <p className="blog-intro">Notes and articles on software development, AI, Python, automation, and Linux.</p>
         {posts.length > 0 ? (

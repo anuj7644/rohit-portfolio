@@ -1,11 +1,11 @@
-# Rohit Dhungel — Portfolio
+# Anuj Dhungel — Portfolio
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Framer Motion](https://img.shields.io/badge/Animation-Framer_Motion-0055ff)](https://motion.dev/)
 
-A responsive personal portfolio for Rohit Dhungel, an IT student and technology enthusiast. The site presents a short introduction, areas of interest, selected projects, education, and contact options in a minimal interface with switchable light and dark themes.
+A responsive personal portfolio for Anuj Dhungel, an IT student and technology enthusiast. The site presents a short introduction, areas of interest, selected projects, education, and contact options in a minimal interface with switchable light and dark themes.
 
 ## Features
 
@@ -139,4 +139,4 @@ Edit `src/config.ts` to configure the email address, Formspree endpoint, social 
 
 ## Author
 
-**Rohit Dhungel**
+**Anuj Dhungel**

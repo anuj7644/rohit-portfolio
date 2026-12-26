@@ -19,16 +19,16 @@ const ga4MeasurementId =
 
 export const metadata: Metadata = {
   metadataBase: new URL(canonicalUrl),
-  title: 'Rohit Dhungel | Software Developer & IT Student in Nepal',
+  title: 'Anuj Dhungel | Software Developer & IT Student in Nepal',
   ...(googleVerification
     ? { verification: { google: googleVerification } }
     : {}),
   description:
-    'Rohit Dhungel is a software developer and IT student at Medhavi College in Nepal, exploring web development, Python, AI, automation, and Linux.',
-  applicationName: 'ROHIT.DEV',
-  authors: [{ name: 'Rohit Dhungel', url: absoluteUrl('/') }],
-  creator: 'Rohit Dhungel',
-  publisher: 'Rohit Dhungel',
+    'Anuj Dhungel is a software developer and IT student at Medhavi College in Nepal, exploring web development, Python, AI, automation, and Linux.',
+  applicationName: 'ANUJ.DEV',
+  authors: [{ name: 'Anuj Dhungel', url: absoluteUrl('/') }],
+  creator: 'Anuj Dhungel',
+  publisher: 'Anuj Dhungel',
   robots: {
     index: true,
     follow: true,
@@ -45,24 +45,24 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: absoluteUrl('/'),
-    siteName: 'ROHIT.DEV',
-    title: 'Rohit Dhungel | Software Developer & IT Student in Nepal',
+    siteName: 'ANUJ.DEV',
+    title: 'Anuj Dhungel | Software Developer & IT Student in Nepal',
     description:
-      "Explore Rohit Dhungel's software development, education, Python, AI, automation, Linux, and portfolio projects.",
+      "Explore Anuj Dhungel's software development, education, Python, AI, automation, Linux, and portfolio projects.",
     images: [
       {
         url: '/images/profile.webp',
         width: 768,
         height: 1024,
-        alt: 'Portrait of Rohit Dhungel',
+        alt: 'Portrait of Anuj Dhungel',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Rohit Dhungel | Software Developer & IT Student in Nepal',
+    title: 'Anuj Dhungel | Software Developer & IT Student in Nepal',
     description:
-      "Explore Rohit Dhungel's software development, education, Python, AI, automation, Linux, and portfolio projects.",
+      "Explore Anuj Dhungel's software development, education, Python, AI, automation, Linux, and portfolio projects.",
     images: ['/images/profile.webp'],
   },
   icons: {
@@ -85,8 +85,8 @@ const jsonLd = {
       '@type': 'WebSite',
       '@id': websiteId,
       url: absoluteUrl('/'),
-      name: 'ROHIT.DEV',
-      description: 'Personal developer portfolio of Rohit Dhungel.',
+      name: 'ANUJ.DEV',
+      description: 'Personal developer portfolio of Anuj Dhungel.',
       inLanguage: 'en',
       publisher: { '@id': personId },
     },
@@ -94,9 +94,9 @@ const jsonLd = {
       '@type': 'WebPage',
       '@id': `${absoluteUrl('/')}#webpage`,
       url: absoluteUrl('/'),
-      name: 'Rohit Dhungel | Software Developer & IT Student in Nepal',
+      name: 'Anuj Dhungel | Software Developer & IT Student in Nepal',
       description:
-        "Personal portfolio of Rohit Dhungel, a software developer and IT student in Nepal.",
+        "Personal portfolio of Anuj Dhungel, a software developer and IT student in Nepal.",
       isPartOf: { '@id': websiteId },
       about: { '@id': personId },
       inLanguage: 'en',

@@ -69,7 +69,7 @@ function ProfileVisual({ compact = false }: { compact?: boolean }) {
         {!imageFailed && (
           <Image
             src={siteConfig.profileImage}
-            alt="Portrait of Rohit Dhungel"
+            alt="Portrait of Anuj Dhungel"
             width={768}
             height={1024}
             sizes={compact ? '128px' : '(max-width: 680px) 180px, 266px'}
@@ -326,7 +326,7 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
                 variants={heroContainerVariants}
               >
                 <motion.div className="eyebrow" variants={heroItemVariants}>Software Developer | IT Student | Tech Enthusiast</motion.div>
-                <motion.h1 variants={heroItemVariants}>Rohit<br />Dhungel<span className="heading-period">.</span></motion.h1>
+                <motion.h1 variants={heroItemVariants}>Anuj<br />Dhungel<span className="heading-period">.</span></motion.h1>
                 <motion.p className="hero-tagline" variants={heroItemVariants}>I build software with JavaScript, Python, PHP, and SQL.</motion.p>
                 <motion.p className="hero-description" variants={heroItemVariants}>I’m studying Information Technology at Medhavi College in Nepal and building frontend and backend software projects. My interests include artificial intelligence, automation, databases, Linux, and Ubuntu.</motion.p>
                 <motion.div className="hero-actions" variants={heroItemVariants}>
@@ -364,7 +364,7 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
               <Reveal className="about-copy" delay={0.08}>
                 <p className="section-overline">About</p>
                 <h2>A little about me.</h2>
-                <p className="body-copy">I’m Rohit Dhungel, an IT student in Nepal currently pursuing a Bachelor of Science in Information Technology at Medhavi College. I enjoy frontend and backend development and building practical software.</p>
+                <p className="body-copy">I’m Anuj Dhungel, an IT student in Nepal currently pursuing a Bachelor of Science in Information Technology at Medhavi College. I enjoy frontend and backend development and building practical software.</p>
                 <p className="body-copy">My interests include Python and JavaScript development, artificial intelligence, automation, Linux and Ubuntu, API development, and database systems. I’m always looking for something new to understand—and a useful way to put it into practice.</p>
                 <a className="text-link" href="#education">Education <ArrowRight size={15} /></a>
               </Reveal>
@@ -552,7 +552,7 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
                     {formError && <motion.p role="alert" className="form-feedback form-feedback--error" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>{formError}</motion.p>}
                     {formStatus && <motion.p role="status" className="form-feedback" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>{formStatus}</motion.p>}
                   </AnimatePresence>
-                  <p className="form-note">Messages are handled by Formspree and emailed to Rohit.</p>
+                  <p className="form-note">Messages are handled by Formspree and emailed to the portfolio owner.</p>
                 </form>
               </Reveal>
             </div>
@@ -562,11 +562,11 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
 
       <footer className="site-footer">
         <div className="container footer-main">
-          <a className="brand footer-brand" href="#home"><span className="brand-mark">R<span>.</span></span><span className="brand-name">{siteConfig.brand}</span></a>
-          <p>Designed &amp; built with curiosity by Rohit Dhungel.</p>
+          <a className="brand footer-brand" href="#home"><span className="brand-mark">A<span>.</span></span><span className="brand-name">{siteConfig.brand}</span></a>
+          <p>Designed &amp; built with curiosity by Anuj Dhungel.</p>
           <div className="footer-socials"><SocialLink href={siteConfig.socials.github} label="GitHub"><Github size={16} /></SocialLink><SocialLink href={siteConfig.socials.linkedin} label="LinkedIn"><Linkedin size={16} /></SocialLink><SocialLink href={siteConfig.socials.instagram} label="Instagram"><Instagram size={16} /></SocialLink><SocialLink href={siteConfig.socials.facebook} label="Facebook"><Facebook size={16} /></SocialLink></div>
         </div>
-        <div className="container footer-bottom"><span>© {new Date().getFullYear()} Rohit Dhungel</span><div>{navigation.map(([label, id]) => <a href={`#${id}`} key={id}>{label}</a>)}</div><a className="back-top" href="#home" aria-label="Back to top"><ArrowDown size={15} /></a></div>
+        <div className="container footer-bottom"><span>© {new Date().getFullYear()} Anuj Dhungel</span><div>{navigation.map(([label, id]) => <a href={`#${id}`} key={id}>{label}</a>)}</div><a className="back-top" href="#home" aria-label="Back to top"><ArrowDown size={15} /></a></div>
       </footer>
       <AnimatePresence>
         {selectedProject && <ProjectDetailsDialog key={selectedProject.name} project={selectedProject} onClose={closeProjectDetails} />}

@@ -1,6 +1,6 @@
 export const siteConfig = {
-  name: 'Rohit Dhungel',
-  brand: 'Rohit Dhungel',
+  name: 'Anuj Dhungel',
+  brand: 'Anuj Dhungel',
   email: 'rohitdhungel9741@gmail.com',
   contactEndpoint: 'https://formspree.io/f/mvkrvrll',
   location: '',
