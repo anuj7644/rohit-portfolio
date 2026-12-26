@@ -25,7 +25,7 @@ export type BlogPost = {
   bodyHtml: string
 }
 
-export type BlogSummary = Pick<BlogPost, 'slug' | 'title' | 'date' | 'excerpt' | 'category'>
+export type BlogSummary = Pick<BlogPost, 'slug' | 'title' | 'date' | 'excerpt' | 'category' | 'image' | 'imageAlt'>
 
 async function getMarkdownFiles(): Promise<string[]> {
   const response = await fetch(
@@ -96,8 +96,6 @@ export async function getBlogSummaries(): Promise<BlogSummary[]> {
   const posts = await getPublishedPosts()
   return posts.map(({
     bodyHtml: _bodyHtml,
-    image: _image,
-    imageAlt: _imageAlt,
     seoTitle: _seoTitle,
     seoDescription: _seoDescription,
     ...summary

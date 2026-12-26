@@ -40,6 +40,11 @@ export default async function BlogIndexPage() {
             {posts.map((post) => (
               <article className="blog-card" key={post.slug}>
                 <time className="blog-article-number" dateTime={post.date}>{formatDate(post.date)}</time>
+                {post.image && (
+                  <Link className="blog-card-image-link" href={`/blog/${post.slug}/`} aria-label={post.title}>
+                    <img className="blog-card-image" src={post.image} alt={post.imageAlt || post.title} loading="lazy" />
+                  </Link>
+                )}
                 <div>
                   <h2><Link href={`/blog/${post.slug}/`}>{post.title}</Link></h2>
                   <p>{post.excerpt}</p>

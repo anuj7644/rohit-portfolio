@@ -451,6 +451,11 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
                 {blogArticles.length ? blogArticles.map((article, index) => (
                   <article className="blog-card" key={article.slug}>
                     <span className="blog-article-number">{String(index + 1).padStart(2, '0')}</span>
+                    {article.image && (
+                      <a className="blog-card-image-link" href={`/blog/${article.slug}/`} aria-label={article.title}>
+                        <img className="blog-card-image" src={article.image} alt={article.imageAlt || article.title} loading="lazy" />
+                      </a>
+                    )}
                     <div>
                       <h4><a href={`/blog/${article.slug}/`}>{article.title}</a></h4>
                       <p>{article.excerpt}</p>
