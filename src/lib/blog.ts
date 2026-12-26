@@ -16,16 +16,65 @@ export type BlogPost = {
   slug: string
   title: string
   date: string
+  dateModified: string
   excerpt: string
   seoTitle: string
   seoDescription: string
   category: string
   image: string
   imageAlt: string
+  imageWidth: number
+  imageHeight: number
+  headings: BlogHeading[]
   bodyHtml: string
 }
 
-export type BlogSummary = Pick<BlogPost, 'slug' | 'title' | 'date' | 'excerpt' | 'category' | 'image' | 'imageAlt'>
+export type BlogHeading = {
+  id: string
+  text: string
+  level: 2 | 3
+}
+
+export type BlogSummary = Pick<
+  BlogPost,
+  'slug' | 'title' | 'date' | 'excerpt' | 'category' | 'image' | 'imageAlt' | 'imageWidth' | 'imageHeight'
+>
+
+function toIsoDate(value: unknown): string {
+  if (value instanceof Date) return value.toISOString()
+  return String(value ?? '')
+}
+
+function renderMarkdown(content: string): { bodyHtml: string; headings: BlogHeading[] } {
+  const tokens = markdown.parse(content, {})
+  const headings: BlogHeading[] = []
+  const slugCounts = new Map<string, number>()
+
+  for (let index = 0; index < tokens.length - 1; index += 1) {
+    const token = tokens[index]
+    const inline = tokens[index + 1]
+    if (token.type !== 'heading_open' || !/^h[23]$/.test(token.tag) || inline.type !== 'inline') continue
+
+    const text = inline.content.trim()
+    const baseId = text
+      .toLowerCase()
+      .replace(/[^a-z0-9\s-]/g, '')
+      .trim()
+      .replace(/\s+/g, '-')
+      .replace(/-+/g, '-') || 'section'
+    const duplicateCount = slugCounts.get(baseId) ?? 0
+    slugCounts.set(baseId, duplicateCount + 1)
+    const id = duplicateCount ? `${baseId}-${duplicateCount + 1}` : baseId
+
+    token.attrSet('id', id)
+    headings.push({ id, text, level: token.tag === 'h2' ? 2 : 3 })
+  }
+
+  return {
+    bodyHtml: markdown.renderer.render(tokens, markdown.options, {}),
+    headings,
+  }
+}
 
 async function getMarkdownFiles(): Promise<string[]> {
   const response = await fetch(
@@ -66,21 +115,38 @@ async function parsePost(fileName: string): Promise<BlogPost | null> {
 
   const title = typeof data.title === 'string' ? data.title.trim() : ''
   const excerpt = typeof data.excerpt === 'string' ? data.excerpt.trim() : ''
-  const date = data.date instanceof Date ? data.date.toISOString() : String(data.date ?? '')
+  const date = toIsoDate(data.date)
+  const dateModified = toIsoDate(data.date_modified) || date
+  const parsedImageWidth = Number(data.image_width)
+  const parsedImageHeight = Number(data.image_height)
+  const imageWidth = Number.isInteger(parsedImageWidth) && parsedImageWidth > 0 ? parsedImageWidth : 1200
+  const imageHeight = Number.isInteger(parsedImageHeight) && parsedImageHeight > 0 ? parsedImageHeight : 630
 
-  if (!title || !excerpt || !date || Number.isNaN(Date.parse(date))) return null
+  if (
+    !title ||
+    !excerpt ||
+    !date ||
+    Number.isNaN(Date.parse(date)) ||
+    Number.isNaN(Date.parse(dateModified))
+  ) return null
+
+  const { bodyHtml, headings } = renderMarkdown(file.content)
 
   return {
     slug: fileName.slice(0, -3),
     title,
     date,
+    dateModified,
     excerpt,
     seoTitle: typeof data.seo_title === 'string' ? data.seo_title.trim() : '',
     seoDescription: typeof data.seo_description === 'string' ? data.seo_description.trim() : '',
     category: typeof data.category === 'string' ? data.category.trim() : '',
     image: typeof data.image === 'string' ? data.image : '',
     imageAlt: typeof data.image_alt === 'string' ? data.image_alt : '',
-    bodyHtml: markdown.render(file.content),
+    imageWidth,
+    imageHeight,
+    headings,
+    bodyHtml,
   }
 }
 
@@ -96,6 +162,8 @@ export async function getBlogSummaries(): Promise<BlogSummary[]> {
   const posts = await getPublishedPosts()
   return posts.map(({
     bodyHtml: _bodyHtml,
+    dateModified: _dateModified,
+    headings: _headings,
     seoTitle: _seoTitle,
     seoDescription: _seoDescription,
     ...summary

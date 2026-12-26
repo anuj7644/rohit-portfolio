@@ -86,7 +86,7 @@ const jsonLd = {
       '@id': `${canonicalUrl}#person`,
       name: 'Rohit Dhungel',
       url: canonicalUrl,
-      image: `${canonicalUrl}images/profile.webp`,
+      image: `${canonicalUrl}/images/profile.webp`,
       email: 'mailto:rohitdhungel9741@gmail.com',
       jobTitle: 'IT Student and Software Developer',
       description:

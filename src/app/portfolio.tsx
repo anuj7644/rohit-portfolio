@@ -6,6 +6,7 @@ import {
   ArrowDown, ArrowRight, ArrowUpRight, Braces, Compass, Github, Lightbulb,
   Linkedin, Menu, Moon, Music2, Send, Sparkles, Sun, X,
 } from 'lucide-react'
+import Image from 'next/image'
 import { education, siteConfig, skillGroups } from '../config'
 import type { BlogSummary } from '../lib/blog'
 
@@ -453,7 +454,13 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
                     <span className="blog-article-number">{String(index + 1).padStart(2, '0')}</span>
                     {article.image && (
                       <a className="blog-card-image-link" href={`/blog/${article.slug}/`} aria-label={article.title}>
-                        <img className="blog-card-image" src={article.image} alt={article.imageAlt || article.title} loading="lazy" />
+                        <Image
+                          className="blog-card-image"
+                          src={article.image}
+                          alt={article.imageAlt || article.title}
+                          fill
+                          sizes="(max-width: 600px) 104px, 150px"
+                        />
                       </a>
                     )}
                     <div>

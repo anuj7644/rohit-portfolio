@@ -1,12 +1,15 @@
 ---
 title: "Artificial Intelligence and Its Impact on Modern Technology"
 date: "2026-12-10T16:09:41+05:45"
+date_modified: "2026-12-26"
 excerpt: Explore artificial intelligence, machine learning, deep learning, real-world AI applications, advantages, challenges, and the future of technology.
 seo_title: "Artificial Intelligence and Its Impact on Modern Technology"
 seo_description: Explore artificial intelligence, machine learning, deep learning, real-world AI applications, advantages, challenges, and the future of technology.
 category: Artificial Intelligence
-image: /images/blog/ai-impact-modern-technology.png
+image: /images/blog/ai-impact-modern-technology.webp
 image_alt: Glowing blue artificial intelligence brain graphic on a dark background
+image_width: 1326
+image_height: 749
 published: true
 ---
 
@@ -27,6 +30,8 @@ In this article, we will explore what AI is, how it works, its applications, adv
 ## What Is Artificial Intelligence?
 
 Artificial Intelligence is a field of computer science focused on developing systems that can perform tasks associated with human intelligence.
+
+AI is the broad field; machine learning is one approach within AI, and deep learning is a type of machine learning that uses multi-layered neural networks. These terms are related, but they are not interchangeable.
 
 Some common examples include:
 
@@ -84,6 +89,8 @@ Computer Vision enables machines to analyze images and videos.
 
 These technologies work together to power many modern AI applications.
 
+For example, a photo library can use computer vision to group similar images, while a language model can interpret a user's text request. These are task-specific systems, not evidence that a system has general human intelligence.
+
 ## Applications of AI in Modern Technology
 
 ### 1. Education
@@ -113,6 +120,8 @@ AI-powered tools can assist developers with:
 - Problem-solving.
 
 These tools can improve productivity when used responsibly.
+
+AI-assisted results still need review: developers should test generated code, check licenses and security implications, and avoid sending private data to tools that are not approved for it.
 
 ## Advantages of Artificial Intelligence
 
@@ -151,6 +160,8 @@ AI systems can produce unfair results when trained on biased or incomplete data.
 
 Human supervision and responsible development remain essential.
 
+Responsible AI also means evaluating a system for its intended use, documenting its limitations, protecting the data it handles, and giving people a way to challenge consequential decisions. The [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) offers guidance for organizations managing AI risks.
+
 ## The Future of Artificial Intelligence
 
 Artificial Intelligence will continue to influence software development, education, communication, business operations, and many other industries.
@@ -169,4 +180,6 @@ Learning about artificial intelligence, machine learning, and automation can hel
 
 The future of technology will not only depend on creating intelligent systems but also on using them responsibly.
 
-**Recommended Resource:** [UNESCO - AI Competency Framework](https://www.unesco.org/en/articles/ai-competency-framework-students)
+**Recommended Resources:** [UNESCO - AI Competency Framework](https://www.unesco.org/en/articles/ai-competency-framework-students) and [NIST - AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework).
+
+Cybersecurity is closely connected to responsible AI. Read [this beginner's cybersecurity guide](/blog/introduction-to-cybersecurity-protecting-your-digital-world/) for practical ways to protect accounts and data.

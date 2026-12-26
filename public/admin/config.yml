@@ -21,11 +21,14 @@ collections:
     fields:
       - { label: Title, name: title, widget: string }
       - { label: Publication date, name: date, widget: datetime, default: "{{now}}" }
+      - { label: Modified date, name: date_modified, widget: datetime, default: "{{now}}", hint: "Update this when you make substantial changes to the article." }
       - { label: Excerpt, name: excerpt, widget: text }
       - { label: SEO title, name: seo_title, widget: string, required: false }
       - { label: SEO description, name: seo_description, widget: text, required: false }
       - { label: Category, name: category, widget: string }
       - { label: Featured image, name: image, widget: image, required: false }
       - { label: Image alt text, name: image_alt, widget: string, required: false }
+      - { label: Image width, name: image_width, widget: number, default: 1200, required: false }
+      - { label: Image height, name: image_height, widget: number, default: 630, required: false }
       - { label: Published, name: published, widget: boolean, default: false, required: false }
       - { label: Body, name: body, widget: richtext }

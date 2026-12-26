@@ -1,13 +1,26 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { getPublishedPosts } from '../../lib/blog'
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.anujdhungel.com.np').replace(/\/+$/, '')
 
 export const metadata: Metadata = {
-  title: 'Developer Blog',
-  description: 'Articles by Rohit Dhungel about web development, Python, AI, automation, and Linux.',
+  title: 'Developer Blog | ROHIT.DEV',
+  description: 'Practical beginner-friendly guides by Rohit Dhungel on Ubuntu, Linux commands, artificial intelligence, and cybersecurity.',
   alternates: { canonical: `${siteUrl}/blog/` },
+  openGraph: {
+    type: 'website',
+    url: `${siteUrl}/blog/`,
+    siteName: 'ROHIT.DEV',
+    title: 'Developer Blog | ROHIT.DEV',
+    description: 'Practical beginner-friendly guides on Ubuntu, Linux commands, artificial intelligence, and cybersecurity.',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Developer Blog | ROHIT.DEV',
+    description: 'Practical beginner-friendly guides on Ubuntu, Linux commands, artificial intelligence, and cybersecurity.',
+  },
 }
 
 export const dynamic = 'force-dynamic'
@@ -42,7 +55,13 @@ export default async function BlogIndexPage() {
                 <time className="blog-article-number" dateTime={post.date}>{formatDate(post.date)}</time>
                 {post.image && (
                   <Link className="blog-card-image-link" href={`/blog/${post.slug}/`} aria-label={post.title}>
-                    <img className="blog-card-image" src={post.image} alt={post.imageAlt || post.title} loading="lazy" />
+                    <Image
+                      className="blog-card-image"
+                      src={post.image}
+                      alt={post.imageAlt || post.title}
+                      fill
+                      sizes="(max-width: 600px) 104px, 150px"
+                    />
                   </Link>
                 )}
                 <div>
