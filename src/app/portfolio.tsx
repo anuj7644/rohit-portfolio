@@ -364,7 +364,7 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
               <Reveal className="about-copy" delay={0.08}>
                 <p className="section-overline">About</p>
                 <h2>A little about me.</h2>
-                <p className="body-copy">I’m Anuj Dhungel, an IT student in Nepal currently pursuing a Bachelor of Science in Information Technology at Medhavi College. I enjoy frontend and backend development and building practical software.</p>
+                <p className="body-copy">I’m Anuj Dhungel, a BCSIT student in Nepal currently pursuing a Bachelor of Computer Science and Information Technology at Medhavi College. I enjoy frontend and backend development and building practical software.</p>
                 <p className="body-copy">My interests include Python and JavaScript development, artificial intelligence, automation, Linux and Ubuntu, API development, and database systems. I’m always looking for something new to understand—and a useful way to put it into practice.</p>
                 <a className="text-link" href="#education">Education <ArrowRight size={15} /></a>
               </Reveal>

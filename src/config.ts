@@ -131,7 +131,7 @@ export const siteConfig = {
 } as const
 
 export const education = [
-  { degree: 'BSc Information Technology', school: 'Medhavi College', period: 'Currently pursuing' },
+  { degree: 'BCSIT', school: 'Medhavi College', period: 'Currently pursuing' },
   { degree: '+2 Business Studies', school: 'Liverpool International College', period: '' },
   { degree: 'SEE', school: 'Bhimeshwor Academy', period: '' },
 ] as const
