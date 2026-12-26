@@ -5,7 +5,7 @@ excerpt: Learn 15 essential Linux commands for beginners, including file managem
 seo_title: "15 Essential Linux Commands Every Beginner Should Know"
 seo_description: Learn 15 essential Linux commands for beginners, including file management, directory navigation, system updates, and disk monitoring.
 category: Linux
-image: /images/blog/15-essential-linux-commands.png
+image: https://raw.githubusercontent.com/anuj7644/rohit-portfolio/main/public/images/blog/15-essential-linux-commands.png
 image_alt: Ubuntu terminal running Fastfetch on a laptop
 published: true
 ---
