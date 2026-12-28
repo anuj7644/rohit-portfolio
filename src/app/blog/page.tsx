@@ -36,7 +36,7 @@ export default async function BlogIndexPage() {
       <div className="container">
         <header className="blog-page-header">
           <Link className="brand" href="/">
-            <span className="brand-mark">A<span>.</span></span>
+            <span className="brand-mark">A<span>D</span></span>
             <span className="brand-name">Anuj Dhungel</span>
           </Link>
           <nav aria-label="Blog navigation">
@@ -45,8 +45,8 @@ export default async function BlogIndexPage() {
           </nav>
         </header>
         <p className="section-kicker">ANUJ.DEV / WRITING</p>
-        <h1 className="section-title">Developer blog.</h1>
-        <p className="blog-intro">Notes and articles on software development, AI, Python, automation, and Linux.</p>
+        <h1 className="section-title">Thoughts, Experiments &amp; Insights.</h1>
+        <p className="blog-intro">Sharing what I learn along the way.</p>
         {posts.length > 0 ? (
           <div className="blog-articles">
             {posts.map((post) => (

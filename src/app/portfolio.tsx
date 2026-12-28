@@ -3,8 +3,9 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, Braces, Compass, Facebook, Github, Instagram, Lightbulb,
-  Linkedin, Menu, Moon, Music2, Send, Sparkles, Sun, X,
+  ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Braces, Compass, Facebook, FolderKanban,
+  Github, GraduationCap, Home, Instagram, Lightbulb, Linkedin, Mail, Menu, Moon, Music2,
+  Play, Search, Send, Sparkles, Sun, UserRound, Wrench, X,
 } from 'lucide-react'
 import Image from 'next/image'
 import { education, siteConfig, skillGroups } from '../config'
@@ -12,7 +13,33 @@ import type { BlogSummary } from '../lib/blog'
 
 const navigation = [
   ['Home', 'home'], ['About', 'about'], ['Skills', 'skills'],
-  ['Projects', 'projects'], ['Blog', 'blog'], ['Beyond Tech', 'beyond'], ['Contact', 'contact'],
+  ['Projects', 'projects'], ['Blog', 'blog'], ['Interests', 'beyond'], ['Contact', 'contact'],
+] as const
+
+const navigationIcons = {
+  home: Home,
+  about: UserRound,
+  projects: FolderKanban,
+  skills: Braces,
+  blog: BookOpen,
+  beyond: Compass,
+  education: GraduationCap,
+  contact: Mail,
+} as const
+
+const mobileNavigation = [
+  ['Education', 'education'],
+] as const
+
+const sectionRail = [
+  { id: 'home', label: 'Home', icon: Home },
+  { id: 'about', label: 'About', icon: UserRound },
+  { id: 'skills', label: 'Skills', icon: Braces },
+  { id: 'projects', label: 'Projects', icon: FolderKanban },
+  { id: 'blog', label: 'Blog', icon: BookOpen },
+  { id: 'beyond', label: 'Interests', icon: Compass },
+  { id: 'education', label: 'Education', icon: GraduationCap },
+  { id: 'contact', label: 'Contact', icon: Mail },
 ] as const
 
 const featuredTopics = [
@@ -25,11 +52,23 @@ const featuredTopics = [
 
 const interests = [
   { name: 'Technology', icon: Lightbulb },
-  { name: 'Music', icon: Music2 },
   { name: 'Cricket', icon: Sparkles },
-  { name: 'Travelling', icon: Compass },
+  { name: 'Music', icon: Music2 },
+  { name: 'Travel', icon: Compass },
+  { name: 'Artificial Intelligence', icon: Sparkles },
+  { name: 'Automation', icon: Braces },
+  { name: 'Problem Solving', icon: Lightbulb },
   { name: 'Continuous learning', icon: Braces },
 ]
+
+const learningMilestones = [
+  { title: 'Web Development', description: 'Learning through practical projects and exploring frontend and backend development.' },
+  { title: 'Linux & Open Source', description: 'Exploring Linux, Ubuntu, and open-source tools.' },
+  { title: 'AI & Automation', description: 'Exploring artificial intelligence and automation.' },
+  { title: 'Project Development', description: 'Turning ideas into practical software projects.' },
+]
+
+const skillIcons = [Braces, Wrench, Sparkles] as const
 
 const heroContainerVariants = {
   hidden: {},
@@ -79,7 +118,7 @@ function ProfileVisual({ compact = false }: { compact?: boolean }) {
             onError={() => setImageFailed(true)}
           />
         )}
-        {imageFailed && <div className="profile-placeholder" aria-label="Portrait not provided"><span>RD</span></div>}
+        {imageFailed && <div className="profile-placeholder" aria-label="Portrait not provided"><span>AD</span></div>}
       </div>
     </div>
   )
@@ -177,7 +216,7 @@ function ProjectDetailsDialog({ project, onClose }: { project: Project; onClose:
           <p className="project-dialog-tagline">{project.tagline}</p>
           <p className="project-dialog-copy">{project.overview}</p>
           <p className="project-dialog-copy">{project.details}</p>
-          <h3>Key features</h3>
+          <h3>{'featuresLabel' in project ? project.featuresLabel : 'Key features'}</h3>
           <ul className="project-feature-list">
             {project.features.map((feature) => <li key={feature}>{feature}</li>)}
           </ul>
@@ -203,6 +242,14 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
   const [formStatus, setFormStatus] = useState('')
   const [formError, setFormError] = useState('')
   const [formValues, setFormValues] = useState({ name: '', email: '', subject: '', message: '' })
+  const [blogSearch, setBlogSearch] = useState('')
+  const [blogCategory, setBlogCategory] = useState('All')
+  const blogCategories = ['All', ...new Set(blogArticles.map((article) => article.category).filter(Boolean))]
+  const filteredBlogArticles = blogArticles.filter((article) => {
+    const matchesCategory = blogCategory === 'All' || article.category === blogCategory
+    const searchText = `${article.title} ${article.excerpt} ${article.category}`.toLowerCase()
+    return matchesCategory && searchText.includes(blogSearch.trim().toLowerCase())
+  })
 
   useEffect(() => {
     const timeout = window.setTimeout(() => setIsLoading(false), 300)
@@ -210,18 +257,34 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
   }, [])
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-        if (visible) setActiveSection(visible.target.id)
-      },
-      { rootMargin: '-25% 0px -60% 0px', threshold: [0, 0.2, 0.5] },
-    )
-    navigation.forEach(([, id]) => {
-      const section = document.getElementById(id)
-      if (section) observer.observe(section)
-    })
-    return () => observer.disconnect()
+    let frame = 0
+    const updateActiveSection = () => {
+      frame = 0
+      const activationPoint = window.innerHeight * 0.38
+      const sections = sectionRail.flatMap(({ id }) => {
+        const element = document.getElementById(id)
+        if (!element) return []
+        const bounds = element.getBoundingClientRect()
+        return [{ id, top: bounds.top, bottom: bounds.bottom }]
+      })
+      const active = sections.find(({ top, bottom }) => top <= activationPoint && bottom > activationPoint)
+        ?? [...sections].sort((a, b) => Math.abs(a.top - activationPoint) - Math.abs(b.top - activationPoint))[0]
+      const id = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+        ? 'contact'
+        : active?.id ?? 'home'
+      setActiveSection((current) => current === id ? current : id)
+    }
+    const scheduleUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateActiveSection)
+    }
+    scheduleUpdate()
+    window.addEventListener('scroll', scheduleUpdate, { passive: true })
+    window.addEventListener('resize', scheduleUpdate)
+    return () => {
+      window.removeEventListener('scroll', scheduleUpdate)
+      window.removeEventListener('resize', scheduleUpdate)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
   }, [])
 
   useEffect(() => {
@@ -238,6 +301,24 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
     document.documentElement.dataset.theme = theme
     window.localStorage.setItem('rohit-dev-theme', theme)
   }, [theme])
+
+  const handleHeroPointerMove = (event: React.PointerEvent<HTMLElement>) => {
+    if (reducedMotion || event.pointerType === 'touch') return
+    const bounds = event.currentTarget.getBoundingClientRect()
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5
+    event.currentTarget.style.setProperty('--parallax-portal-x', `${x * 18}px`)
+    event.currentTarget.style.setProperty('--parallax-portal-y', `${y * 14}px`)
+    event.currentTarget.style.setProperty('--parallax-portrait-x', `${x * -10}px`)
+    event.currentTarget.style.setProperty('--parallax-portrait-y', `${y * -7}px`)
+  }
+
+  const resetHeroPointer = (event: React.PointerEvent<HTMLElement>) => {
+    event.currentTarget.style.setProperty('--parallax-portal-x', '0px')
+    event.currentTarget.style.setProperty('--parallax-portal-y', '0px')
+    event.currentTarget.style.setProperty('--parallax-portrait-x', '0px')
+    event.currentTarget.style.setProperty('--parallax-portrait-y', '0px')
+  }
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -289,13 +370,30 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header">
         <nav className="nav-shell container" aria-label="Main navigation">
-          <a className="brand" href="#home" onClick={closeMenu} aria-label={`${siteConfig.name} home`}><span className="brand-mark">R<span>.</span></span><span className="brand-name">{siteConfig.brand}</span></a>
+          <a className="brand" href="#home" onClick={closeMenu} aria-label={`${siteConfig.name} home`}><span className="brand-mark">A<span>D</span></span><span className="brand-name">{siteConfig.brand}</span></a>
           <div className={`nav-links${menuOpen ? ' nav-links--open' : ''}`}>
-            {navigation.map(([label, id]) => (
-              <a key={id} href={`#${id}`} className={activeSection === id ? 'nav-link nav-link--active' : 'nav-link'} onClick={closeMenu}>
-                {label}{activeSection === id && <motion.span layoutId="nav-indicator" className="nav-indicator" />}
-              </a>
-            ))}
+            {navigation.map(([label, id]) => {
+              const NavigationIcon = navigationIcons[id]
+              return (
+                <a key={id} href={`#${id}`} className={activeSection === id ? 'nav-link nav-link--active' : 'nav-link'} aria-label={label} aria-current={activeSection === id ? 'location' : undefined} title={label} onClick={() => { setActiveSection(id); closeMenu() }}>
+                  <NavigationIcon size={14} strokeWidth={1.8} aria-hidden="true" />
+                  <span>{label}</span>
+                  {activeSection === id && <motion.span layoutId="nav-indicator" className="nav-indicator" />}
+                </a>
+              )
+            })}
+            {mobileNavigation.map(([label, id]) => {
+              const NavigationIcon = navigationIcons[id]
+              return (
+                <a key={id} href={`#${id}`} className={`nav-link nav-link--mobile-only${activeSection === id ? ' nav-link--active' : ''}`} aria-label={label} aria-current={activeSection === id ? 'location' : undefined} title={label} onClick={() => { setActiveSection(id); closeMenu() }}>
+                  <NavigationIcon size={14} strokeWidth={1.8} aria-hidden="true" />
+                  <span>{label}</span>
+                </a>
+              )
+            })}
+          </div>
+          <div className="nav-utilities">
+            <span className="availability-pill"><span aria-hidden="true" />Available for opportunities</span>
             <button
               className="theme-toggle"
               type="button"
@@ -306,7 +404,6 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
               {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
               <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
             </button>
-            <a className="nav-contact" href="#contact" onClick={closeMenu}>Let’s talk <ArrowUpRight size={14} /></a>
           </div>
           <button className="menu-toggle" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen}>
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -314,8 +411,24 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
         </nav>
       </header>
 
+      <nav className="section-rail" aria-label="Portfolio sections">
+        {sectionRail.map(({ id, label, icon: SectionIcon }) => (
+          <a
+            key={id}
+            href={`#${id}`}
+            className={activeSection === id ? 'section-rail-link section-rail-link--active' : 'section-rail-link'}
+            aria-label={label}
+            aria-current={activeSection === id ? 'location' : undefined}
+            title={label}
+            onClick={() => { setActiveSection(id); closeMenu() }}
+          >
+            <SectionIcon size={17} strokeWidth={1.7} />
+          </a>
+        ))}
+      </nav>
+
       <main id="main">
-        <section id="home" className="hero-section section-anchor">
+        <section id="home" className="hero-section section-anchor" onPointerMove={handleHeroPointerMove} onPointerLeave={resetHeroPointer}>
           <div className="hero-glow" />
           <div className="hero-grid container">
             <div className="hero-copy">
@@ -325,13 +438,13 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
                 animate={reducedMotion ? undefined : 'visible'}
                 variants={heroContainerVariants}
               >
-                <motion.div className="eyebrow" variants={heroItemVariants}>Software Developer | IT Student | Tech Enthusiast</motion.div>
-                <motion.h1 variants={heroItemVariants}>Anuj<br />Dhungel<span className="heading-period">.</span></motion.h1>
-                <motion.p className="hero-tagline" variants={heroItemVariants}>I build software with JavaScript, Python, PHP, and SQL.</motion.p>
-                <motion.p className="hero-description" variants={heroItemVariants}>I’m studying Information Technology at Medhavi College in Nepal and building frontend and backend software projects. My interests include artificial intelligence, automation, databases, Linux, and Ubuntu.</motion.p>
+                <motion.div className="eyebrow" variants={heroItemVariants}>👋 Hello, I’m</motion.div>
+                <motion.h1 variants={heroItemVariants}><span className="hero-name-first">Anuj</span><span className="hero-name-last">Dhungel<span className="heading-period">.</span></span></motion.h1>
+                <motion.p className="hero-tagline" variants={heroItemVariants}>Developer <span>·</span> Creator <span>·</span> Problem Solver</motion.p>
+                <motion.p className="hero-description" variants={heroItemVariants}>I build innovative solutions and explore new technologies to make an impact.</motion.p>
                 <motion.div className="hero-actions" variants={heroItemVariants}>
-                  <a className="button button--primary" href="#projects">Projects <ArrowDown size={15} /></a>
-                  <a className="button button--quiet" href="#contact">Contact <ArrowUpRight size={15} /></a>
+                  <a className="button button--primary" href="#projects">Explore My Work <ArrowRight size={15} /></a>
+                  <a className="button button--quiet" href="#about"><Play size={15} /> About Me</a>
                 </motion.div>
                 <motion.div className="hero-bottom" variants={heroItemVariants}>
                   <div className="social-row" aria-label="Social profiles">
@@ -345,9 +458,49 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
             </div>
             <Reveal className="hero-portrait" delay={0.14}>
               <div className="portrait-stage">
-                <ProfileVisual />
+                <Image
+                  className="hero-reference-image"
+                  src="/images/home-portal.webp"
+                  alt="Anuj Dhungel in a blue-lit portal and mountain scene"
+                  fill
+                  sizes="(max-width: 680px) 65vw, (max-width: 1000px) 45vw, 540px"
+                  priority
+                  fetchPriority="high"
+                  decoding="async"
+                />
               </div>
             </Reveal>
+          </div>
+          <aside className="hero-float-panels container" aria-label="Profile highlights">
+            <div className="hero-quote-card">
+              <span className="hero-quote-mark" aria-hidden="true">“</span>
+              <p>Dream Big<br />Code Better</p>
+              <cite>— Anuj Dhungel</cite>
+            </div>
+            <div className="hero-stats-card">
+              <div><FolderKanban size={18} /><p><strong>{siteConfig.projects.length}+</strong><span>Projects</span></p></div>
+              <div><GraduationCap size={19} /><p><strong>1+</strong><span>Years Learning</span></p></div>
+              <div><span className="curiosity-heart" aria-hidden="true">∞</span><p><strong>∞</strong><span>Curiosity</span></p></div>
+            </div>
+            <div className="hero-availability-card"><span aria-hidden="true" />Available for opportunities</div>
+          </aside>
+          <div className="hero-featured-projects container" aria-label="Featured projects">
+            <div className="hero-featured-heading">
+              <span className="hero-featured-mark" aria-hidden="true" />
+              <h2>Featured Projects</h2>
+            </div>
+            <div className="hero-featured-grid">
+              {siteConfig.projects.map((project) => {
+                const projectId = `project-${project.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
+                return (
+                  <a className="hero-featured-card" href={`#${projectId}`} key={project.name}>
+                    <span className="hero-featured-image"><ProjectPreview name={project.name} image={project.previewImage} /></span>
+                    <span className="hero-featured-info"><strong>{project.name}</strong><span>{project.subtitle}</span></span>
+                    <span className="hero-featured-arrow" aria-hidden="true"><ArrowRight size={15} /></span>
+                  </a>
+                )
+              })}
+            </div>
           </div>
           <a className="scroll-cue" href="#about"><span>About</span><ArrowDown size={14} /></a>
         </section>
@@ -358,16 +511,25 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
             <div className="about-grid">
               <Reveal className="about-visual-wrap">
                 <div className="about-visual">
+                  <div className="about-orbital" aria-hidden="true"><span /><i /><b /></div>
                   <ProfileVisual compact />
                 </div>
               </Reveal>
               <Reveal className="about-copy" delay={0.08}>
-                <p className="section-overline">About</p>
-                <h2>A little about me.</h2>
-                <p className="body-copy">I’m Anuj Dhungel, a BCSIT student in Nepal currently pursuing a Bachelor of Computer Science and Information Technology at Medhavi College. I enjoy frontend and backend development and building practical software.</p>
-                <p className="body-copy">My interests include Python and JavaScript development, artificial intelligence, automation, Linux and Ubuntu, API development, and database systems. I’m always looking for something new to understand—and a useful way to put it into practice.</p>
+                <p className="section-overline">Get to know the person behind the projects.</p>
+                <h2>Beyond The Code.</h2>
+                <p className="body-copy">Hello! I’m Anuj Dhungel, an IT student, developer and technology enthusiast passionate about building meaningful digital experiences.</p>
+                <p className="body-copy">I enjoy exploring new technologies, solving real-world problems and transforming ideas into practical solutions.</p>
+                <p className="body-copy">My interests include web development, artificial intelligence, automation, backend systems and database technologies.</p>
+                <p className="body-copy">I believe that learning never stops, and every project is an opportunity to improve, experiment and create something meaningful.</p>
                 <a className="text-link" href="#education">Education <ArrowRight size={15} /></a>
               </Reveal>
+            </div>
+            <div className="about-info-grid">
+              <article><GraduationCap size={20} /><h3>Education</h3><p>BSc IT at Medhavi College</p></article>
+              <article><Braces size={20} /><h3>Development</h3><p>Web development, AI, automation, backend systems and databases.</p></article>
+              <article><Compass size={20} /><h3>Interests</h3><p>Technology, cricket, music, travel, problem solving.</p></article>
+              <article><Lightbulb size={20} /><h3>Personal Philosophy</h3><p>Learning never stops; every project is an opportunity to grow.</p></article>
             </div>
           </div>
         </section>
@@ -376,21 +538,28 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
           <div className="container">
             <Reveal>
               <div className="section-heading-row">
-                <div><div className="section-kicker">02 / Skills</div><h2 className="section-title">Tools I use<br /><span>and explore.</span></h2></div>
+                <div>
+                  <div className="section-kicker">02 / Skills</div>
+                  <h2 className="section-title">My Digital Toolkit.</h2>
+                  <p className="section-intro">Technologies and tools I use to transform ideas into reality.</p>
+                </div>
               </div>
             </Reveal>
             <div className="skills-grid">
-              {skillGroups.map((group, groupIndex) => (
-                <Reveal key={group.title} delay={groupIndex * 0.08}>
-                  <TiltCard className="skill-card">
-                    <div className="skill-card-top"><span className="skill-index">0{groupIndex + 1} —</span></div>
-                    <h3>{group.title}</h3>
-                    <p className="skill-description">{group.description}</p>
-                    <div className="skill-tags">{group.items.map((skill) => <span className="skill-tag" key={skill}>{skill}</span>)}</div>
-                    <div className="card-sheen" />
-                  </TiltCard>
-                </Reveal>
-              ))}
+              {skillGroups.map((group, groupIndex) => {
+                const SkillIcon = skillIcons[groupIndex] ?? Sparkles
+                return (
+                  <Reveal key={group.title} delay={groupIndex * 0.08}>
+                    <TiltCard className="skill-card">
+                      <div className="skill-card-top"><span className="skill-index">0{groupIndex + 1} —</span><span className="skill-orbit-icon"><SkillIcon size={20} /></span></div>
+                      <h3>{group.title}</h3>
+                      <p className="skill-description">{group.description}</p>
+                      <div className="skill-tags">{group.items.map((skill) => <span className="skill-tag" key={skill}>{skill}</span>)}</div>
+                      <div className="card-sheen" />
+                    </TiltCard>
+                  </Reveal>
+                )
+              })}
             </div>
           </div>
         </section>
@@ -399,7 +568,7 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
           <div className="container">
             <Reveal>
               <div className="section-heading-row projects-heading">
-                <div><div className="section-kicker">03 / Projects</div><h2 className="section-title">Selected work.</h2></div>
+                <div><div className="section-kicker">03 / Projects</div><h2 className="section-title">Things I’ve Built.</h2><p className="section-intro">Turning ideas into functional digital experiences.</p></div>
               </div>
             </Reveal>
             <div className="projects-grid">
@@ -433,9 +602,9 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
               <div className="section-heading-row blog-heading">
                 <div>
                   <div className="section-kicker">04 / Blog</div>
-                  <h2 className="section-title">My <span>Blog.</span></h2>
+                  <h2 className="section-title">Thoughts, Experiments<br /><span>&amp; Insights.</span></h2>
                 </div>
-                <p className="section-intro">Thoughts, Tutorials &amp; Technical Insights</p>
+                <p className="section-intro">Sharing what I learn along the way.</p>
               </div>
               <p className="blog-intro">Welcome to my blog! This is where I share my journey as a developer, explore new technologies, document my learning experiences, and write about the things I build.</p>
               <p className="blog-intro">From web development and artificial intelligence to Linux, automation, and software engineering, I share practical knowledge, technical discoveries, and lessons learned along the way.</p>
@@ -456,8 +625,21 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
 
             <Reveal className="blog-articles-wrap" delay={0.08}>
               <h3 className="blog-subheading">Latest Articles</h3>
+              <div className="blog-controls">
+                <label className="blog-search">
+                  <Search size={16} aria-hidden="true" />
+                  <input type="search" value={blogSearch} onChange={(event) => setBlogSearch(event.target.value)} placeholder="Search published articles" aria-label="Search published articles" />
+                </label>
+                <div className="blog-filters" aria-label="Filter articles by category">
+                  {blogCategories.map((category) => (
+                    <button key={category} type="button" className={blogCategory === category ? 'blog-filter blog-filter--active' : 'blog-filter'} aria-pressed={blogCategory === category} onClick={() => setBlogCategory(category)}>
+                      {category}
+                    </button>
+                  ))}
+                </div>
+              </div>
               <div className="blog-articles">
-                {blogArticles.length ? blogArticles.map((article, index) => (
+                {filteredBlogArticles.length ? filteredBlogArticles.map((article, index) => (
                   <article className="blog-card" key={article.slug}>
                     <span className="blog-article-number">{String(index + 1).padStart(2, '0')}</span>
                     {article.image && (
@@ -481,7 +663,7 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
                     </div>
                     <ArrowUpRight className="blog-card-arrow" size={18} aria-hidden="true" />
                   </article>
-                )) : <p className="blog-empty">No published articles yet. Check back soon.</p>}
+                )) : <p className="blog-empty">{blogArticles.length ? 'No articles match your search.' : 'No published articles yet. Check back soon.'}</p>}
               </div>
               <a className="text-link blog-all-link" href="/blog/">Browse all articles <ArrowRight size={15} /></a>
             </Reveal>
@@ -498,7 +680,7 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
           <div className="container">
             <Reveal>
               <div className="beyond-header">
-                <div><div className="section-kicker">05 / Outside work</div><h2 className="section-title">Beyond tech.</h2></div>
+                <div><div className="section-kicker">05 / Interests</div><h2 className="section-title">Curious by<br /><span>nature.</span></h2></div>
               </div>
             </Reveal>
             <div className="interest-grid">
@@ -514,9 +696,10 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
 
         <section id="education" className="section section-education section-anchor">
           <div className="container education-grid">
-            <Reveal><div className="section-kicker">06 — THE LEARNING PATH</div><h2 className="section-title">A foundation<br />for <span>what’s next.</span></h2><p className="education-lede">Every step so far has added a new perspective and another reason to keep learning.</p></Reveal>
+            <Reveal><div className="section-kicker">06 — EXPERIENCE &amp; LEARNING JOURNEY</div><h2 className="section-title">Always<br /><span>Evolving.</span></h2><p className="education-lede">My journey is built around continuous learning and practical experimentation.</p></Reveal>
             <div className="timeline">
-              {education.map((item, index) => <Reveal key={item.degree} delay={index * 0.08}><div className="timeline-item"><span className={`timeline-marker${index === 0 ? ' timeline-marker--active' : ''}`} /><div className="timeline-text"><span className="timeline-period">{item.period || 'Education'}</span><h3>{item.degree}</h3><p>{item.school}</p></div></div></Reveal>)}
+              {[...education].reverse().map((item, index) => <Reveal key={item.degree} delay={index * 0.06}><div className="timeline-item"><span className={`timeline-marker${index === education.length - 1 ? ' timeline-marker--active' : ''}`} /><div className="timeline-text"><span className="timeline-period">{item.period || 'Academic journey'}</span><h3>{item.degree}</h3><p>{item.school}</p></div></div></Reveal>)}
+              {learningMilestones.map((item, index) => <Reveal key={item.title} delay={(education.length + index) * 0.06}><div className="timeline-item"><span className="timeline-marker" /><div className="timeline-text"><span className="timeline-period">Learning &amp; exploration</span><h3>{item.title}</h3><p>{item.description}</p></div></div></Reveal>)}
             </div>
           </div>
         </section>
@@ -527,8 +710,8 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
             <Reveal><div className="section-kicker">07 / Contact</div></Reveal>
             <div className="contact-grid">
               <Reveal className="contact-copy">
-                <h2>Get in touch.</h2>
-                <p>I’m always interested in connecting with people, exploring new ideas, and discussing technology.</p>
+                <h2>Have Something<br /><span>In Mind?</span></h2>
+                <p>Whether you have a project idea, collaboration opportunity or simply want to connect, my inbox is always open.</p>
                 {siteConfig.email && <a href={`mailto:${siteConfig.email}`} className="contact-email">{siteConfig.email}<ArrowUpRight size={15} /></a>}
                 <div className="contact-socials">
                   <SocialLink href={siteConfig.socials.github} label="GitHub"><Github size={17} /></SocialLink>
@@ -539,6 +722,10 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
               </Reveal>
               <Reveal className="contact-form-wrap" delay={0.1}>
                 <form className="contact-form" onSubmit={handleSubmit}>
+                  <div className="form-honeypot" aria-hidden="true">
+                    <label htmlFor="website">Leave this field empty</label>
+                    <input id="website" name="_gotcha" tabIndex={-1} autoComplete="off" />
+                  </div>
                   <div className="form-row">
                     <label>Your name<input name="name" autoComplete="name" placeholder="How should I call you?" required minLength={2} maxLength={80} value={formValues.name} onChange={(event) => setFormValues({ ...formValues, name: event.target.value })} /></label>
                     <label>Email address<input name="email" type="email" autoComplete="email" placeholder="you@example.com" required maxLength={254} value={formValues.email} onChange={(event) => setFormValues({ ...formValues, email: event.target.value })} /></label>
@@ -546,7 +733,7 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
                   <label>Subject<input name="subject" placeholder="What’s on your mind?" required minLength={2} maxLength={120} value={formValues.subject} onChange={(event) => setFormValues({ ...formValues, subject: event.target.value })} /></label>
                   <label>Message<textarea name="message" rows={4} placeholder="Tell me a little about it..." required minLength={10} maxLength={3000} value={formValues.message} onChange={(event) => setFormValues({ ...formValues, message: event.target.value })} /></label>
                   <button className="button button--primary form-submit" type="submit" disabled={isSubmitting}>
-                    {isSubmitting ? 'Sending...' : 'Send message'} <Send size={15} />
+                    {isSubmitting ? 'Sending...' : 'Send Message'} <Send size={15} />
                   </button>
                   <AnimatePresence mode="wait">
                     {formError && <motion.p role="alert" className="form-feedback form-feedback--error" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>{formError}</motion.p>}
@@ -562,11 +749,11 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
 
       <footer className="site-footer">
         <div className="container footer-main">
-          <a className="brand footer-brand" href="#home"><span className="brand-mark">A<span>.</span></span><span className="brand-name">{siteConfig.brand}</span></a>
-          <p>Designed &amp; built with curiosity by Anuj Dhungel.</p>
+          <a className="brand footer-brand" href="#home"><span className="brand-mark">A<span>D</span></span><span className="brand-name">{siteConfig.brand}</span></a>
+          <p>Building ideas. Exploring possibilities. Creating impact.</p>
           <div className="footer-socials"><SocialLink href={siteConfig.socials.github} label="GitHub"><Github size={16} /></SocialLink><SocialLink href={siteConfig.socials.linkedin} label="LinkedIn"><Linkedin size={16} /></SocialLink><SocialLink href={siteConfig.socials.instagram} label="Instagram"><Instagram size={16} /></SocialLink><SocialLink href={siteConfig.socials.facebook} label="Facebook"><Facebook size={16} /></SocialLink></div>
         </div>
-        <div className="container footer-bottom"><span>© {new Date().getFullYear()} Anuj Dhungel</span><div>{navigation.map(([label, id]) => <a href={`#${id}`} key={id}>{label}</a>)}</div><a className="back-top" href="#home" aria-label="Back to top"><ArrowDown size={15} /></a></div>
+        <div className="container footer-bottom"><span>© 2026 Anuj Dhungel. All rights reserved.</span><div>{navigation.map(([label, id]) => <a href={`#${id}`} key={id}>{label}</a>)}</div><a className="back-top" href="#home" aria-label="Back to top"><ArrowDown size={15} /></a></div>
       </footer>
       <AnimatePresence>
         {selectedProject && <ProjectDetailsDialog key={selectedProject.name} project={selectedProject} onClose={closeProjectDetails} />}

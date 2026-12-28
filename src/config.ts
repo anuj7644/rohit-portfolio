@@ -14,24 +14,24 @@ export const siteConfig = {
   projects: [
     {
       name: 'JARVIS',
-      subtitle: 'Personal AI Assistant',
+      subtitle: 'Your Personal AI Assistant',
       description:
-        'A personal AI assistant designed to bring intelligent voice interaction, AI-powered conversations, desktop integration, and automation into one connected system.',
+        'A personal AI-powered assistant designed to bring intelligent automation, voice interaction and device control into one unified experience.',
       tagline:
-        'An intelligent, voice-controlled personal assistant designed to make everyday computer interactions smarter, faster, and more convenient.',
+        'JARVIS — Your Personal AI Assistant',
       overview:
-        'JARVIS is a personal AI assistant that combines artificial intelligence, voice recognition, and system automation to create a more natural way of interacting with a computer. It is designed to understand user commands, respond intelligently, and perform useful tasks through a unified interface.',
+        'A personal AI-powered assistant designed to bring intelligent automation, voice interaction and device control into one unified experience.',
       details:
-        'The system includes an interactive web dashboard, AI-powered conversations, voice interaction, wake-word detection, media controls, application launching, and system information tools. Its hybrid architecture connects a modern web frontend with backend services and local Linux automation.',
+        'The project brings AI conversations, voice interaction, wake-word detection, desktop application control, system controls, media playback and remote device communication into a unified assistant.',
       features: [
         'AI-powered conversations and assistance',
         'Voice interaction and wake-word detection',
-        'Desktop application control and automation',
-        'Local music and media controls',
-        'System information and utility tools',
-        'Conversation history and user settings',
+        'Desktop application control',
+        'System volume and brightness control',
+        'Media playback integration',
+        'Remote device communication',
       ],
-      technologies: ['React', 'TypeScript', 'Python', 'FastAPI', 'Fastify', 'PostgreSQL', 'Supabase', 'WebSockets', 'Linux'],
+      technologies: ['Python', 'FastAPI', 'TypeScript', 'React', 'WebSockets', 'Gemini AI'],
       role: 'Full-Stack Development, AI Integration & System Architecture',
       status: 'In development',
       url: '',
@@ -44,22 +44,23 @@ export const siteConfig = {
       name: 'SkillPath',
       subtitle: 'Personalized Learning Roadmap Platform',
       description:
-        'A web-based learning platform concept designed to help students create personalized learning roadmaps and track their educational progress.',
+        'An intelligent learning platform designed to help students build personalized learning roadmaps based on their career goals, interests and available time.',
       tagline:
-        'A web-based learning platform designed to help students discover skills, organize their learning journey, and work towards their career goals.',
+        'SkillPath — Personalized Learning Roadmap Platform',
       overview:
-        'SkillPath is a personalized learning roadmap platform designed to make learning more structured and accessible. The platform focuses on helping students identify their interests, explore relevant technologies, and follow organized learning paths based on their goals.',
+        'A learning platform concept focused on helping students organize their learning journey around their goals, interests and available time.',
       details:
-        'It aims to bring learning resources, skill development, and progress tracking together in one platform. By providing a structured roadmap, SkillPath helps learners understand what to study, what skills to develop next, and how to progress towards their desired career.',
+        'The planned roadmap includes a daily learning planner, progress tracking, an AI mentor, quiz generation and resume skill analysis.',
+      featuresLabel: 'Planned features',
       features: [
         'Personalized learning roadmaps',
-        'Skill and technology exploration',
-        'Learning progress tracking',
-        'Course and learning resource organization',
-        'Student dashboard',
-        'Career-oriented learning paths',
+        'Daily learning planner',
+        'Progress tracking',
+        'AI mentor',
+        'Quiz generation',
+        'Resume skill analysis',
       ],
-      technologies: ['React', 'Node.js', 'Python', 'PostgreSQL', 'AI Integration'],
+      technologies: ['React', 'Node.js', 'Python', 'AI', 'PostgreSQL'],
       role: 'Full-Stack Development & Project Design',
       status: 'Concept',
       url: '',
@@ -72,9 +73,9 @@ export const siteConfig = {
       name: 'NetGuard',
       subtitle: 'Network Monitoring & Security Dashboard',
       description:
-        'A centralized network monitoring platform designed to visualize network activity, monitor connected devices, and identify potential security threats.',
+        'A network monitoring and security dashboard concept designed to visualize network activity, monitor system health and present security-related information.',
       tagline:
-        'A centralized network monitoring platform designed to visualize network activity, monitor connected devices, and identify potential security threats.',
+        'NetGuard — Network Monitoring & Security Dashboard',
       overview:
         'NetGuard is a network monitoring and security dashboard designed to provide users with better visibility and control over their network infrastructure. The platform collects and analyzes network information, allowing users to monitor connected devices, inspect network activity, and identify unusual connection patterns through an intuitive interface.',
       details:
@@ -101,9 +102,9 @@ export const siteConfig = {
       name: 'FinTrack',
       subtitle: 'Personal Finance Management System',
       description:
-        'A smart personal finance management platform designed to help users track income, manage expenses, monitor budgets, and achieve financial goals.',
+        'A personal finance management project focused on organizing transactions, tracking expenses and visualizing financial activity.',
       tagline:
-        'A smart personal finance management platform designed to help users track income, manage expenses, monitor budgets, and achieve financial goals.',
+        'FinTrack — Personal Finance Management System',
       overview:
         'FinTrack is a personal finance management system that provides users with a centralized platform to organize and monitor their financial activities. It helps users understand their spending habits, manage monthly budgets, and track savings through interactive financial reports and visual analytics.',
       details:
@@ -131,25 +132,25 @@ export const siteConfig = {
 } as const
 
 export const education = [
-  { degree: 'BCSIT', school: 'Medhavi College', period: 'Currently pursuing' },
+  { degree: 'BSc IT', school: 'Medhavi College', period: 'Currently pursuing' },
   { degree: '+2 Business Studies', school: 'Liverpool International College', period: '' },
   { degree: 'SEE', school: 'Bhimeshwor Academy', period: '' },
 ] as const
 
 export const skillGroups = [
   {
-    title: 'Programming & Web Technologies',
+    title: 'Programming & Web Development',
     description: 'Languages and technologies',
-    items: ['HTML5', 'CSS3', 'JavaScript', 'PHP', 'SQL', 'Python'],
+    items: ['HTML', 'CSS', 'JavaScript', 'PHP', 'SQL'],
   },
   {
-    title: 'Tools & Development Environment',
+    title: 'Development Tools',
     description: 'Tools and platforms used for development',
-    items: ['Git', 'GitHub', 'VS Code', 'Linux', 'Ubuntu', 'Terminal'],
+    items: ['Git', 'GitHub', 'Visual Studio Code', 'Linux', 'Ubuntu'],
   },
   {
-    title: 'Technical Interests & Specializations',
+    title: 'Interests & Exploring',
     description: 'Your areas of focus and professional interests',
-    items: ['Artificial Intelligence', 'Backend Development', 'Python Automation', 'Database Management', 'API Development', 'System Development'],
+    items: ['Artificial Intelligence', 'Python', 'Automation', 'Backend Development', 'Database Systems'],
   },
 ] as const

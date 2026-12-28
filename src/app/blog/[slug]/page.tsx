@@ -122,7 +122,7 @@ export default async function BlogPostPage(
       <article className="container blog-post">
         <header className="blog-page-header">
           <Link className="brand" href="/">
-            <span className="brand-mark">A<span>.</span></span>
+            <span className="brand-mark">A<span>D</span></span>
             <span className="brand-name">Anuj Dhungel</span>
           </Link>
           <nav aria-label="Blog navigation">
