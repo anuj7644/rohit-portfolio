@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } fr
 import {
   ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Braces, Compass, Facebook, FolderKanban,
   Github, GraduationCap, Home, Instagram, Lightbulb, Linkedin, Mail, Menu, Moon, Music2,
-  Play, Search, Send, Sparkles, Sun, UserRound, Wrench, X,
+  Layers, MessageSquare, Play, Search, Send, Settings, Sparkles, Sun, UserRound, Wrench, X,
 } from 'lucide-react'
 import Image from 'next/image'
 import { education, siteConfig, skillGroups } from '../config'
@@ -68,7 +68,51 @@ const learningMilestones = [
   { title: 'Project Development', description: 'Turning ideas into practical software projects.' },
 ]
 
-const skillIcons = [Braces, Wrench, Sparkles] as const
+const skillIcons = [Layers, Wrench, Lightbulb] as const
+const projectCategories = [
+  { label: 'Web App', icon: '◎' },
+  { label: 'AI Project', icon: '✦' },
+  { label: 'Security Dashboard', icon: '⬡' },
+  { label: 'Finance System', icon: '▥' },
+] as const
+
+function SkillsIllustration() {
+  return (
+    <div className="skills-visual" aria-hidden="true">
+      <svg className="skills-orbit" viewBox="0 0 620 400" fill="none">
+        <defs>
+          <linearGradient id="screen" x1="260" y1="102" x2="462" y2="255" gradientUnits="userSpaceOnUse"><stop stopColor="#123d91"/><stop offset="1" stopColor="#020817"/></linearGradient>
+          <linearGradient id="blueMetal" x1="220" y1="260" x2="420" y2="325" gradientUnits="userSpaceOnUse"><stop stopColor="#127aff"/><stop offset=".5" stopColor="#071b45"/><stop offset="1" stopColor="#218aff"/></linearGradient>
+          <filter id="blueGlow" x="70" y="20" width="500" height="370" colorInterpolationFilters="sRGB"><feGaussianBlur stdDeviation="13"/></filter>
+        </defs>
+        <ellipse cx="334" cy="205" rx="241" ry="150" stroke="#0c3d9c" strokeOpacity=".38" />
+        <ellipse cx="334" cy="205" rx="207" ry="126" stroke="#0f54d6" strokeOpacity=".28" />
+        <ellipse cx="334" cy="205" rx="169" ry="102" stroke="#1470ff" strokeOpacity=".3" />
+        <path d="M122 207c-45 20-49 48-9 67l109 44" stroke="#168aff" strokeWidth="2" />
+        <path d="M451 281c107-27 140-87 114-159" stroke="#168aff" strokeWidth="2" />
+        <path d="M215 274 246 101q2-12 14-14l190-28q11-2 10 10l-25 190-220 15Z" fill="#05132f" stroke="#246df4" strokeWidth="5" filter="url(#blueGlow)" />
+        <path d="M215 274 246 101q2-12 14-14l190-28q11-2 10 10l-25 190-220 15Z" fill="url(#screen)" stroke="#3787ff" strokeWidth="3" />
+        <path d="m286 172 24-17-24-17M365 135l-25 45M376 138l22 18-24 17" stroke="#1591ff" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="m199 279 238-20 30 16-258 23-10-19Z" fill="#2779ed" stroke="#4d9bff" strokeWidth="2" />
+        <path d="m209 298 258-23 41 15q6 3-1 5l-238 24q-8 1-14-2l-46-16Z" fill="url(#blueMetal)" stroke="#2478fa" strokeWidth="2" />
+        <path d="m290 294 76-7 11 5-80 8-7-6Z" fill="#45a4ff" opacity=".8" />
+        <ellipse cx="337" cy="327" rx="173" ry="24" fill="#0869ff" fillOpacity=".2" filter="url(#blueGlow)" />
+        <ellipse cx="337" cy="327" rx="157" ry="18" stroke="#0d5cde" strokeWidth="2" />
+        <ellipse cx="337" cy="318" rx="135" ry="16" fill="#07142b" stroke="#164eae" strokeWidth="3" />
+        <circle cx="93" cy="99" r="2" fill="#148cff"/><circle cx="527" cy="79" r="2" fill="#148cff"/><circle cx="511" cy="310" r="2" fill="#148cff"/>
+      </svg>
+      <span className="skill-tech-badge badge-python">
+        <svg viewBox="0 0 32 32" focusable="false">
+          <path fill="#3776ab" d="M15.8 2.1c-7.1 0-6.7 3.1-6.7 3.1v3.2h6.8v1H6.4S2 8.9 2 16.1s3.8 6.9 3.8 6.9h2.3v-3.3s-.1-3.8 3.8-3.8h6.5s3.6.1 3.6-3.5V6.1s.5-4-6.2-4Zm-3.7 2.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z" />
+          <path fill="#ffd343" d="M16.2 29.9c7.1 0 6.7-3.1 6.7-3.1v-3.2h-6.8v-1h9.5s4.4.5 4.4-6.7-3.8-6.9-3.8-6.9h-2.3v3.3s.1 3.8-3.8 3.8h-6.5s-3.6-.1-3.6 3.5v6.3s-.5 4 6.2 4Zm3.7-2.2a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Z" />
+        </svg>
+      </span>
+      <span className="skill-tech-badge badge-linux"><b>🐧</b></span>
+      <span className="skill-tech-badge badge-js"><b>JS</b></span>
+      <span className="skill-tech-badge badge-terminal"><b>›_</b></span>
+    </div>
+  )
+}
 
 const heroContainerVariants = {
   hidden: {},
@@ -537,12 +581,13 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
         <section id="skills" className="section section-skills section-anchor">
           <div className="container">
             <Reveal>
-              <div className="section-heading-row">
+              <div className="section-heading-row skills-heading-row">
                 <div>
                   <div className="section-kicker">02 / Skills</div>
-                  <h2 className="section-title">My Digital Toolkit.</h2>
+                  <h2 className="section-title">My Digital <span>Toolkit.</span></h2>
                   <p className="section-intro">Technologies and tools I use to transform ideas into reality.</p>
                 </div>
+                <SkillsIllustration />
               </div>
             </Reveal>
             <div className="skills-grid">
@@ -551,7 +596,12 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
                 return (
                   <Reveal key={group.title} delay={groupIndex * 0.08}>
                     <TiltCard className="skill-card">
-                      <div className="skill-card-top"><span className="skill-index">0{groupIndex + 1} —</span><span className="skill-orbit-icon"><SkillIcon size={20} /></span></div>
+                      <div className="skill-card-top"><span className="skill-index">0{groupIndex + 1}</span></div>
+                      <div className={`skill-art skill-art--${groupIndex + 1}`}>
+                        {groupIndex === 0 && <><i /><i /><i /></>}
+                        <SkillIcon size={68} strokeWidth={1.8} />
+                        {groupIndex === 1 && <Settings className="skill-gear" size={36} strokeWidth={2.2} />}
+                      </div>
                       <h3>{group.title}</h3>
                       <p className="skill-description">{group.description}</p>
                       <div className="skill-tags">{group.items.map((skill) => <span className="skill-tag" key={skill}>{skill}</span>)}</div>
@@ -561,6 +611,10 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
                 )
               })}
             </div>
+            <div className="skills-footnote" aria-label="Keep learning, keep building, keep growing">
+              <span>Keep learning</span><i /><span>Keep building</span><i /><span>Keep growing</span>
+              <b aria-hidden="true" />
+            </div>
           </div>
         </section>
 
@@ -568,7 +622,7 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
           <div className="container">
             <Reveal>
               <div className="section-heading-row projects-heading">
-                <div><div className="section-kicker">03 / Projects</div><h2 className="section-title">Things I’ve Built.</h2><p className="section-intro">Turning ideas into functional digital experiences.</p></div>
+                <div><div className="section-kicker">03 / Projects</div><h2 className="section-title">Things I’ve <span>Built.</span></h2><p className="section-intro">A collection of ideas, experiments and real-world solutions I’ve built.</p></div>
               </div>
             </Reveal>
             <div className="projects-grid">
@@ -578,20 +632,26 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
                     id={`project-${project.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
                     className={`project-card${project.featured ? ' project-card--featured' : ''}`}
                   >
-                    <div className="project-art"><ProjectPreview name={project.name} image={project.previewImage} /></div>
                     <div className="project-details">
-                      <div className="project-title-line"><div><p>{project.subtitle}</p><h3>{project.name}</h3></div><div className="project-links">{project.url && <a href={project.url} target="_blank" rel="noreferrer" aria-label={`View ${project.name} on GitHub`}><Github size={17} /></a>}{project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noreferrer" aria-label={`Open ${project.name} live demo`}><ArrowUpRight size={17} /></a>}</div></div>
+                      <div className="project-card-heading-row">
+                        <span className="project-category"><i aria-hidden="true">{projectCategories[index % projectCategories.length].icon}</i>{projectCategories[index % projectCategories.length].label}</span>
+                        <button className="project-open-button" type="button" onClick={() => setSelectedProject(project)} aria-label={`View ${project.name} details`}><ArrowUpRight size={19} /></button>
+                      </div>
+                      <h3 className="project-card-name">{project.name}</h3>
                       {'status' in project && <p className="project-status">Status: {project.status}</p>}
                       <p className="project-description">{project.description}</p>
                       <div className="project-tech">{project.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div>
-                      <button className="project-detail-button" type="button" onClick={() => setSelectedProject(project)}>
-                        View project details <ArrowUpRight size={15} />
-                      </button>
+                      <div className="project-art"><ProjectPreview name={project.name} image={project.previewImage} /></div>
                     </div>
                     <div className="card-sheen" />
                   </TiltCard>
                 </Reveal>
               ))}
+            </div>
+            <div className="projects-footer">
+              <span aria-hidden="true" />
+              <a href={siteConfig.socials.github} target="_blank" rel="noreferrer">View All Projects <ArrowRight size={18} /></a>
+              <span aria-hidden="true" />
             </div>
           </div>
         </section>
@@ -679,17 +739,32 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
         <section id="beyond" className="section section-beyond section-anchor">
           <div className="container">
             <Reveal>
-              <div className="beyond-header">
-                <div><div className="section-kicker">05 / Interests</div><h2 className="section-title">Curious by<br /><span>nature.</span></h2></div>
+              <div className="interests-heading">
+                <div className="section-kicker"><Sparkles size={15} /> 05 / Interests</div>
+                <h2 className="section-title">Curious by <span>nature.</span></h2>
+                <i aria-hidden="true" />
               </div>
             </Reveal>
-            <div className="interest-grid">
-              {interests.map((interest, index) => {
-                const InterestIcon = interest.icon
-                return <Reveal key={interest.name} delay={index * 0.03}><TiltCard className="interest-card">
-                  <div className="interest-icon"><InterestIcon size={18} strokeWidth={1.6} /></div><div className="interest-copy"><h3>{interest.name}</h3></div>
-                </TiltCard></Reveal>
-              })}
+            <div className="interests-explorer">
+              <div className="interests-column">
+                {interests.slice(0, 4).map((interest, index) => {
+                  const InterestIcon = interest.icon
+                  return <Reveal key={interest.name} delay={index * 0.04}><TiltCard className="interest-card">
+                    <div className="interest-icon"><InterestIcon size={31} strokeWidth={1.8} /></div><div className="interest-copy"><h3>{interest.name}</h3></div><ArrowRight className="interest-arrow" size={20} />
+                  </TiltCard></Reveal>
+                })}
+              </div>
+              <div className="interests-orbit" aria-hidden="true">
+                <div className="interests-orbit-ring"><span>Things<br />I Love</span><i /></div>
+              </div>
+              <div className="interests-column">
+                {interests.slice(4).map((interest, index) => {
+                  const InterestIcon = interest.icon
+                  return <Reveal key={interest.name} delay={(index + 4) * 0.04}><TiltCard className="interest-card">
+                    <div className="interest-icon"><InterestIcon size={31} strokeWidth={1.8} /></div><div className="interest-copy"><h3>{interest.name}</h3></div><ArrowRight className="interest-arrow" size={20} />
+                  </TiltCard></Reveal>
+                })}
+              </div>
             </div>
           </div>
         </section>
@@ -707,12 +782,23 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
         <section id="contact" className="section section-contact section-anchor">
           <div className="contact-orb contact-orb--one" /><div className="contact-orb contact-orb--two" />
           <div className="container">
-            <Reveal><div className="section-kicker">07 / Contact</div></Reveal>
+            <Reveal>
+              <div className="contact-section-heading">
+                <div className="section-kicker contact-kicker"><span className="contact-kicker-dot" />07 / Contact</div>
+                <h2>Get In <span>Touch</span></h2>
+                <p>Have a project in mind? Let’s connect and make it happen together.</p>
+                <i aria-hidden="true" />
+              </div>
+            </Reveal>
             <div className="contact-grid">
-              <Reveal className="contact-copy">
-                <h2>Have Something<br /><span>In Mind?</span></h2>
+              <Reveal className="contact-copy contact-information-panel">
+                <div className="contact-information-chip">Contact Information</div>
+                <h3>Let’s Talk</h3>
                 <p>Whether you have a project idea, collaboration opportunity or simply want to connect, my inbox is always open.</p>
-                {siteConfig.email && <a href={`mailto:${siteConfig.email}`} className="contact-email">{siteConfig.email}<ArrowUpRight size={15} /></a>}
+                <div className="contact-info-list">
+                  {siteConfig.email && <a href={`mailto:${siteConfig.email}`} className="contact-info-card"><Mail size={25} /><span><strong>Email Me</strong><small>{siteConfig.email}</small></span><ArrowRight size={17} /></a>}
+                  <div className="contact-info-card"><MessageSquare size={25} /><span><strong>Let’s Connect</strong><small>Follow me on social media</small></span><ArrowRight size={17} /></div>
+                </div>
                 <div className="contact-socials">
                   <SocialLink href={siteConfig.socials.github} label="GitHub"><Github size={17} /></SocialLink>
                   <SocialLink href={siteConfig.socials.linkedin} label="LinkedIn"><Linkedin size={17} /></SocialLink>
@@ -722,18 +808,19 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
               </Reveal>
               <Reveal className="contact-form-wrap" delay={0.1}>
                 <form className="contact-form" onSubmit={handleSubmit}>
+                  <div className="contact-form-heading"><MessageSquare size={35} /><div><h3>Send a Message</h3><p>I’d love to hear from you. Let’s build something great together!</p></div></div>
                   <div className="form-honeypot" aria-hidden="true">
                     <label htmlFor="website">Leave this field empty</label>
                     <input id="website" name="_gotcha" tabIndex={-1} autoComplete="off" />
                   </div>
                   <div className="form-row">
-                    <label>Your name<input name="name" autoComplete="name" placeholder="How should I call you?" required minLength={2} maxLength={80} value={formValues.name} onChange={(event) => setFormValues({ ...formValues, name: event.target.value })} /></label>
-                    <label>Email address<input name="email" type="email" autoComplete="email" placeholder="you@example.com" required maxLength={254} value={formValues.email} onChange={(event) => setFormValues({ ...formValues, email: event.target.value })} /></label>
+                    <label className="contact-field"><UserRound size={22} /><span>Your name</span><input name="name" autoComplete="name" placeholder="How should I call you?" required minLength={2} maxLength={80} value={formValues.name} onChange={(event) => setFormValues({ ...formValues, name: event.target.value })} /></label>
+                    <label className="contact-field"><Mail size={22} /><span>Email address</span><input name="email" type="email" autoComplete="email" placeholder="you@example.com" required maxLength={254} value={formValues.email} onChange={(event) => setFormValues({ ...formValues, email: event.target.value })} /></label>
                   </div>
-                  <label>Subject<input name="subject" placeholder="What’s on your mind?" required minLength={2} maxLength={120} value={formValues.subject} onChange={(event) => setFormValues({ ...formValues, subject: event.target.value })} /></label>
-                  <label>Message<textarea name="message" rows={4} placeholder="Tell me a little about it..." required minLength={10} maxLength={3000} value={formValues.message} onChange={(event) => setFormValues({ ...formValues, message: event.target.value })} /></label>
+                  <label className="contact-field"><Braces size={22} /><span>Subject</span><input name="subject" placeholder="What’s on your mind?" required minLength={2} maxLength={120} value={formValues.subject} onChange={(event) => setFormValues({ ...formValues, subject: event.target.value })} /></label>
+                  <label className="contact-field contact-field--message"><MessageSquare size={22} /><span>Message</span><textarea name="message" rows={4} placeholder="Tell me a little about it..." required minLength={10} maxLength={3000} value={formValues.message} onChange={(event) => setFormValues({ ...formValues, message: event.target.value })} /></label>
                   <button className="button button--primary form-submit" type="submit" disabled={isSubmitting}>
-                    {isSubmitting ? 'Sending...' : 'Send Message'} <Send size={15} />
+                    <Send size={18} /> {isSubmitting ? 'Sending...' : 'Send Message'} <ArrowRight size={18} />
                   </button>
                   <AnimatePresence mode="wait">
                     {formError && <motion.p role="alert" className="form-feedback form-feedback--error" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>{formError}</motion.p>}
@@ -743,6 +830,7 @@ function App({ blogArticles }: { blogArticles: BlogSummary[] }) {
                 </form>
               </Reveal>
             </div>
+            <div className="contact-social-footer"><span /><p>Or simply reach out through my social media</p><span /></div>
           </div>
         </section>
       </main>
