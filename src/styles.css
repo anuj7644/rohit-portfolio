@@ -1693,16 +1693,15 @@ body { background: var(--night); color: var(--ink); }
 .section-contact .contact-form .form-submit:hover { background: #125de2; box-shadow: 0 0 26px rgba(23, 107, 255, .4); }
 @media (max-width: 680px) {
   .hero-portrait {
-    position: relative;
-    top: auto;
-    right: auto;
-    width: min(72%, 310px);
+    position: absolute;
+    top: 132px;
+    right: -3%;
+    width: min(52%, 220px);
     height: auto;
     aspect-ratio: .7;
-    align-self: center;
     justify-content: flex-end;
-    margin: 2px 0 0 auto;
-    opacity: 1;
+    margin: 0;
+    opacity: .68;
     pointer-events: none;
   }
   .hero-portrait .portrait-stage { width: 100%; height: auto; aspect-ratio: .7; }
